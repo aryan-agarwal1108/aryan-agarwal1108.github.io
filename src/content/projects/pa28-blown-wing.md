@@ -5,7 +5,7 @@ summary: "Python blade-element momentum theory (BEMT) model of a Piper PA-28's p
 result: Models lift gain, thrust, and takeoff performance
 year: 2026
 category: Aerodynamics
-tags: [Python, BEMT, Aerodynamic Modeling, Propeller Slipstream Analysis, Lift Augmentation, Takeoff Performance, Power Loading]
+tags: [Python, BEMT, Aerodynamic Modeling, Aircraft Performance Analysis, Numerical Methods]
 featured: true
 order: 1
 started: '2026-08'

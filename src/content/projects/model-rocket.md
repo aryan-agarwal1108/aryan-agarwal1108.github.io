@@ -5,7 +5,7 @@ summary: "AE 100 model rocket: pre-flight trajectory simulation in OpenRocket, b
 result: Simulated in OpenRocket, analyzed in Python
 year: 2026
 category: Rocketry
-tags: [OpenRocket, Flight Simulation, Python, NumPy, Matplotlib, Flight Data Analysis, Model Rocketry]
+tags: [OpenRocket, Flight Simulation, Python, NumPy, Data Analysis]
 featured: false
 order: 7
 started: '2026-08'

@@ -488,23 +488,23 @@ export const papers: Paper[] = [
 // tagged with one of its `tags`. Projects still list the specific software on their own pages.
 export const filterSkills: { key: string; label: string; tags: string[] }[] = [
   { key: 'cad', label: 'CAD', tags: ['SolidWorks', 'Siemens NX'] },
-  { key: 'cfd-fea', label: 'CFD & FEA', tags: ['ANSYS Fluent', 'CFD', 'FEA', 'Thermal Analysis', 'Heat Transfer'] },
-  { key: 'modeling', label: 'Simulation & Modeling', tags: ['BEMT', 'Aerodynamic Modeling', 'OpenRocket', 'Flight Simulation', 'Transient Simulation'] },
+  { key: 'cfd-fea', label: 'CFD & FEA', tags: ['ANSYS Fluent', 'CFD', 'FEA', 'Heat Transfer Analysis'] },
+  { key: 'modeling', label: 'Simulation & Modeling', tags: ['BEMT', 'Aerodynamic Modeling', 'Aircraft Performance Analysis', 'Numerical Methods', 'OpenRocket', 'Flight Simulation', 'Weight & Balance Analysis'] },
   { key: 'programming', label: 'Programming', tags: ['Python', 'NumPy', 'Matplotlib', 'Raspberry Pi'] },
-  { key: 'data', label: 'Data Analysis', tags: ['Data Analysis', 'Flight Data Analysis', 'Uncertainty Analysis'] },
-  { key: 'fabrication', label: 'Fabrication & Prototyping', tags: ['3D Printing', 'Balsa & Foam Fabrication', 'Epoxy Bonding', 'Prototyping'] },
-  { key: 'lab', label: 'Experimental Physics', tags: ['Experimental Physics', 'Polarimetry', 'Quantum Optics', 'Nanopositioners', 'Cryogenics'] },
-  { key: 'quantum-ml', label: 'Quantum Computing & ML', tags: ['Qiskit', 'PennyLane', 'Quantum Circuits', 'Quantum Machine Learning', 'Reinforcement Learning'] },
+  { key: 'data', label: 'Data Analysis', tags: ['Data Analysis', 'Uncertainty Analysis'] },
+  { key: 'design', label: 'Design & Fabrication', tags: ['Mechanical Design', 'Pneumatic System Design', 'Aircraft Design', '3D Printing', 'Balsa & Foam Fabrication', 'Epoxy Bonding', 'Prototyping'] },
+  { key: 'lab', label: 'Experimental Physics', tags: ['Experimental Design', 'Polarimetry', 'Quantum Optics', 'Optical Alignment'] },
+  { key: 'quantum-ml', label: 'Quantum Computing & ML', tags: ['Qiskit', 'PennyLane', 'TensorFlow', 'Explainable AI'] },
 ];
 
 // ── Skills ───────────────────────────────────────────────────
 export const skills: { group: string; items: string[] }[] = [
   { group: 'CAD & Engineering Software', items: ['SolidWorks', 'Siemens NX', 'ANSYS Fluent', 'OpenRocket'] },
   { group: 'Design & Manufacturing', items: ['Engineering Drawings', '3D Printing', 'Assembly', 'GD&T', 'Balsa & Foam Fabrication'] },
-  { group: 'Simulation & Analysis', items: ['FEA', 'CFD', 'Thermal Analysis', 'Aerodynamic Modeling', 'BEMT', 'Flight Simulation'] },
+  { group: 'Simulation & Analysis', items: ['FEA', 'CFD', 'Heat Transfer Analysis', 'Aerodynamic Modeling', 'BEMT', 'Flight Simulation'] },
   { group: 'Programming & Tools', items: ['Python', 'NumPy', 'Matplotlib', 'C++', 'Java', 'PennyLane', 'TensorFlow', 'Qiskit', 'Arduino'] },
   { group: 'Physics & Lab', items: ['Experimental Physics', 'Polarimetry', 'Mie Scattering', 'Quantum Optics', 'Photonics', 'Vernier LabQuest', 'Uncertainty Analysis'] },
-  { group: 'Aerospace', items: ['Aircraft Design', 'Weight & Balance', 'Hybrid Propulsion', 'Model Rocketry', 'Propeller Slipstream Analysis', 'Takeoff Performance'] },
+  { group: 'Aerospace', items: ['Aircraft Design', 'Weight & Balance Analysis', 'Hybrid Propulsion', 'Model Rocketry', 'Propeller Slipstream Analysis', 'Aircraft Performance Analysis'] },
   { group: 'Languages', items: ['English (Native)', 'Hindi (Native)', 'Spanish (B1)', 'German (A2)', 'French (A2)', 'Arabic (A2)'] },
 ];
 

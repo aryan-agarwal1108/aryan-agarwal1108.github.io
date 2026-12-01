@@ -5,7 +5,7 @@ summary: "Polarimetry experiment quantifying temperature-driven depolarization o
 result: Degree of polarization fell from 0.984 to 0.861 between 25 °C and 65 °C
 year: 2026
 category: Optics
-tags: [Experimental Physics, Polarimetry, Mie Scattering, Vernier LabQuest, Uncertainty Analysis, Data Analysis, Optics]
+tags: [Experimental Design, Polarimetry, Data Analysis, Uncertainty Analysis, Vernier LabQuest]
 featured: false
 order: 6
 started: '2025-09'

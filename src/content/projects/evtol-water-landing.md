@@ -5,7 +5,7 @@ summary: "Multicopter eVTOL with a rapid-deployment pneumatic flotation system: 
 result: Floats deploy in under 8 seconds
 year: 2025
 category: Mechanical Design
-tags: [SolidWorks, ANSYS Fluent, CFD, Transient Simulation, Pneumatics, Mechanical Design, Reinforcement Learning]
+tags: [SolidWorks, ANSYS Fluent, CFD, Pneumatic System Design, Mechanical Design]
 featured: true
 order: 3
 started: '2025-01'

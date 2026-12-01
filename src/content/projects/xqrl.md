@@ -5,7 +5,7 @@ summary: "Co-developed the first explainability metrics for quantum reinforcemen
 result: First metrics for explaining quantum RL policies, written up as ClearQRL
 year: 2025
 category: Quantum
-tags: [Python, PennyLane, Qiskit, TensorFlow, SHAP, LIME, Feature Occlusion, Quantum Machine Learning, Explainable AI, Quantum Circuits]
+tags: [Python, PennyLane, Qiskit, TensorFlow, Explainable AI]
 featured: true
 order: 4
 started: '2025-08'

@@ -5,7 +5,7 @@ summary: "High-aspect-ratio glider in foam, balsa, and epoxy, sized from measure
 result: Long, slender wing for less drag and a longer glide
 year: 2026
 category: Aircraft Design
-tags: [Aircraft Design, Weight & Balance, Center of Gravity Calculation, Balsa & Foam Fabrication, Epoxy Bonding, Prototyping, Teamwork]
+tags: [Aircraft Design, Weight & Balance Analysis, Balsa & Foam Fabrication, Epoxy Bonding, Prototyping]
 featured: false
 order: 8
 started: '2026-08'

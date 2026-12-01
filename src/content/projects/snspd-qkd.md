@@ -6,7 +6,7 @@ result: Single-photon detection for a polarization-based QKD link
 year: 2024
 category: Quantum
 art: Detector
-tags: [Quantum Optics, Polarization Optics, QKD, BB84, Single-Photon Detection, SNSPD, SolidWorks, Python, Raspberry Pi, Nanopositioners, Cryogenics, Photonics]
+tags: [Optical Alignment, Quantum Optics, SolidWorks, Python, Raspberry Pi]
 featured: false
 order: 5
 started: '2024-07'

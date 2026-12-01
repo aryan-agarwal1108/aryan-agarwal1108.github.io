@@ -5,7 +5,7 @@ summary: "Siemens NX design, 3D-printed fabrication, and thermal FEA for the spi
 result: Parts designed in Siemens NX, made with 3D printing
 year: 2026
 category: Propulsion
-tags: [Siemens NX, 3D Printing, FEA, Thermal Analysis, Heat Transfer, Mechanical Design, Hybrid Propulsion]
+tags: [Siemens NX, FEA, Heat Transfer Analysis, 3D Printing, Mechanical Design]
 featured: true
 order: 2
 started: '2026-08'
