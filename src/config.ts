@@ -494,7 +494,7 @@ export const filterSkills: { key: string; label: string; tags: string[] }[] = [
   { key: 'data', label: 'Data Analysis', tags: ['Data Analysis', 'Uncertainty Analysis'] },
   { key: 'design', label: 'Design & Fabrication', tags: ['Mechanical Design', 'Pneumatic System Design', 'Aircraft Design', '3D Printing', 'Balsa & Foam Fabrication', 'Epoxy Bonding', 'Prototyping'] },
   { key: 'lab', label: 'Experimental Physics', tags: ['Experimental Design', 'Polarimetry', 'Quantum Optics', 'Optical Alignment'] },
-  { key: 'quantum-ml', label: 'Quantum Computing & ML', tags: ['Qiskit', 'PennyLane', 'TensorFlow', 'Explainable AI'] },
+  { key: 'quantum-ml', label: 'Quantum Computing & ML', tags: ['Qiskit', 'PennyLane', 'TensorFlow', 'Explainable AI', 'Reinforcement Learning'] },
 ];
 
 // ── Skills ───────────────────────────────────────────────────
