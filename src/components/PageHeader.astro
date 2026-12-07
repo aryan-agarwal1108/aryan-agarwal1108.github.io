@@ -1,20 +1,16 @@
 ---
-// Shared header for top-level pages: label, huge livery title that rises in, short intro.
+// Shared header for top-level pages: a plain title and a short intro.
 interface Props {
-  tag?: string; // no longer shown
-  label: string;
+  tag?: string; // not shown
+  label?: string; // not shown
   title: string;
 }
-const { tag, label, title } = Astro.props;
+const { title } = Astro.props;
 ---
 
 <div>
-  <p class="hero-in label">{label}</p>
-  <h1 class="livery mt-6 text-[clamp(1.9rem,8vw,5.5rem)]">
-    <span class="rise"><span>{title}</span></span>
-  </h1>
-  <div class="hero-in mt-8 h-px bg-line" style="--d:0.25s"></div>
-  <div class="hero-in mt-6 max-w-2xl text-lg leading-relaxed text-muted" style="--d:0.3s">
+  <h1 class="text-4xl leading-tight tracking-tight sm:text-5xl">{title}</h1>
+  <div class="mt-4 max-w-2xl text-lg leading-relaxed text-muted">
     <slot />
   </div>
 </div>

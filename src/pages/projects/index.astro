@@ -35,7 +35,7 @@ const allTags = Object.fromEntries(projects.flatMap((p) => p.data.tags.map((t) =
               type="button"
               data-filter={c}
               aria-pressed={i === 0 ? 'true' : 'false'}
-              class="rounded-full border border-line bg-surface px-3.5 py-1.5 font-mono text-xs text-muted transition-colors hover:border-line-strong hover:text-fg aria-pressed:border-accent aria-pressed:bg-accent-soft aria-pressed:text-fg"
+              class="rounded-full border border-line bg-surface px-3.5 py-1.5 text-xs text-muted transition-colors hover:border-line-strong hover:text-fg aria-pressed:border-accent aria-pressed:bg-accent-soft aria-pressed:text-fg"
             >
               {c}
               <span class="ml-1 text-faint">
@@ -46,8 +46,8 @@ const allTags = Object.fromEntries(projects.flatMap((p) => p.data.tags.map((t) =
         }
       </div>
       <div class="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:flex lg:items-center">
-        <label class="flex items-center gap-2 font-mono text-xs text-faint">
-          <span class="w-11 shrink-0 tracking-wider uppercase">Sort</span>
+        <label class="flex items-center gap-2 text-xs text-faint">
+          <span class="w-11 shrink-0">Sort</span>
           <select
             id="sort"
             class="h-10 w-full rounded-md border border-line bg-surface px-2 text-xs text-fg outline-none hover:border-line-strong focus-visible:border-accent lg:h-8 lg:w-44"
@@ -56,8 +56,8 @@ const allTags = Object.fromEntries(projects.flatMap((p) => p.data.tags.map((t) =
             <option value="recent">Most recent</option>
           </select>
         </label>
-        <label class="flex items-center gap-2 font-mono text-xs text-faint">
-          <span class="w-11 shrink-0 tracking-wider uppercase">Skill</span>
+        <label class="flex items-center gap-2 text-xs text-faint">
+          <span class="w-11 shrink-0">Skill</span>
           <select
             id="tool"
             class="h-10 w-full rounded-md border border-line bg-surface px-2 text-xs text-fg outline-none hover:border-line-strong focus-visible:border-accent lg:h-8 lg:w-52"
@@ -70,7 +70,7 @@ const allTags = Object.fromEntries(projects.flatMap((p) => p.data.tags.map((t) =
     </div>
 
     <h2 class="sr-only">All projects</h2>
-    <p id="status" class="mt-5 font-mono text-xs text-faint" aria-live="polite"></p>
+    <p id="status" class="mt-5 text-xs text-faint" aria-live="polite"></p>
 
     <div class="mt-4 grid gap-5 sm:grid-cols-2 lg:grid-cols-3" id="grid" data-all-tags={JSON.stringify(allTags)}>
       {projects.map((p, i) => <ProjectCard project={p} index={i} recent={recentIds.indexOf(p.id)} skills={groupKeys(p.data.tags)} anchor />)}

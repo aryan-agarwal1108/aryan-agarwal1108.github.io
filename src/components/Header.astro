@@ -1,6 +1,5 @@
 ---
 import Icon from './Icon.astro';
-import Logo from './Logo.astro';
 import { site } from '../config';
 import { url } from '../utils';
 
@@ -18,13 +17,7 @@ const isActive = (href: string) => path.startsWith(href);
 
 <header class="site-header sticky top-0 z-40 border-b border-line bg-bg/85 backdrop-blur-md">
   <div class="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4 sm:px-6">
-    <a href={url('/')} class="group flex items-center gap-3" title="Home">
-      <Logo size={34} class="text-fg transition-transform duration-500 group-hover:-rotate-6" />
-      <span class="leading-none">
-        <span class="display block text-[0.95rem] font-extrabold tracking-[0.02em] uppercase [font-stretch:125%]">{site.name}</span>
-        <span class="mt-1 hidden font-mono text-[0.62rem] tracking-[0.14em] text-faint uppercase sm:block">Aerospace · Physics · UIUC</span>
-      </span>
-    </a>
+    <a href={url('/')} class="inline-block py-2 text-base font-semibold tracking-tight text-fg" title="Home">{site.name}</a>
 
     <nav aria-label="Main" class="flex items-center gap-2">
       <ul class="hidden items-center md:flex">
@@ -34,17 +27,17 @@ const isActive = (href: string) => path.startsWith(href);
               <a
                 href={url(item.href)}
                 class:list={[
-                  'group/nav relative block px-2 py-2 text-[0.76rem] font-medium tracking-[0.06em] uppercase transition-colors hover:text-fg lg:px-3 lg:text-[0.82rem]',
-                  isActive(item.href) ? 'text-fg' : 'text-muted',
-                ]}
+ 'group/nav relative block px-2 py-2 text-[0.76rem] font-medium transition-colors hover:text-fg lg:px-3 lg:text-[0.82rem]',
+ isActive(item.href) ? 'text-fg' : 'text-muted',
+ ]}
                 aria-current={isActive(item.href) ? 'page' : undefined}
               >
                 {item.label}
                 <span
                   class:list={[
-                    'absolute inset-x-2 lg:inset-x-3 -bottom-[13px] h-[3px] origin-left bg-accent transition-transform duration-300',
-                    isActive(item.href) ? 'scale-x-100' : 'scale-x-0 group-hover/nav:scale-x-100',
-                  ]}
+ 'absolute inset-x-2 lg:inset-x-3 -bottom-[13px] h-[3px] origin-left bg-accent transition-transform duration-300',
+ isActive(item.href) ? 'scale-x-100' : 'scale-x-0 group-hover/nav:scale-x-100',
+ ]}
                   aria-hidden="true"
                 />
               </a>
@@ -66,7 +59,7 @@ const isActive = (href: string) => path.startsWith(href);
       <button
         type="button"
         id="mnav-open"
-        class="flex h-9 items-center gap-2 rounded-full border border-line px-3.5 text-xs font-medium tracking-[0.08em] uppercase md:hidden"
+        class="flex h-9 items-center gap-2 rounded-full border border-line px-3.5 text-xs font-medium md:hidden"
         aria-controls="mnav"
         aria-expanded="false"
       >
@@ -79,24 +72,24 @@ const isActive = (href: string) => path.startsWith(href);
 <!-- Mobile navigation: full-screen panel with big type -->
 <div id="mnav" class="fixed inset-0 z-50 hidden flex-col bg-bg md:hidden" role="dialog" aria-modal="true" aria-label="Site menu">
   <div class="flex h-16 items-center justify-between border-b border-line px-4">
-    <span class="flex items-center gap-3"><Logo size={30} class="text-fg" animate={false} /><span class="label">Menu</span></span>
+    <span class="font-semibold">{site.name}</span>
     <button type="button" id="mnav-close" class="grid size-9 place-items-center rounded-full border border-line" aria-label="Close menu">
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg>
     </button>
   </div>
   <ul class="flex flex-1 flex-col justify-center gap-1 px-6">
-    <li class="mnav-item"><a href={url('/')} class="livery block py-2 text-[clamp(1.9rem,10vw,2.6rem)]">Home</a></li>
+    <li class="mnav-item"><a href={url('/')} class="block py-2 text-2xl font-semibold">Home</a></li>
     {
       nav.map((item, i) => (
         <li class="mnav-item" style={`--i:${i + 1}`}>
-          <a href={url(item.href)} class:list={['livery block py-2 text-[clamp(1.9rem,10vw,2.6rem)]', isActive(item.href) && 'text-accent']}>
+          <a href={url(item.href)} class:list={['block py-2 text-2xl font-semibold', isActive(item.href) && 'text-accent']}>
             {item.label}
           </a>
         </li>
       ))
     }
   </ul>
-  <p class="border-t border-line px-6 py-5 font-mono text-xs text-faint">{site.email}</p>
+  <p class="border-t border-line px-6 py-5 text-xs text-faint">{site.email}</p>
 </div>
 
 <style>

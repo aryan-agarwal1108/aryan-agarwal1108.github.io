@@ -19,10 +19,10 @@ import { url, pad } from '../utils';
         papers.map((p, i) => (
           <li class="reveal" id={p.slug}>
             <a href={url(`/papers/${p.slug}`)} class="card group flex h-full flex-col p-6 sm:p-7">
-              <div class="flex flex-wrap items-center gap-x-3 gap-y-2 font-mono text-[0.68rem] tracking-[0.12em] text-faint uppercase">
+              <div class="flex flex-wrap items-center gap-x-3 gap-y-2 text-xs text-faint">
                                 <span class="text-fg">{p.subject}</span>
                 <span>{p.year}</span>
-                {p.status && <span class="inline-flex items-center gap-1.5 text-accent"><span class="size-1.5 animate-pulse rounded-full bg-accent" />{p.status}</span>}
+                {p.status && <span class="text-[var(--ok)]">{p.status}</span>}
               </div>
               <h2 class="mt-4 text-xl leading-snug text-balance hyphens-auto [overflow-wrap:anywhere] transition-colors group-hover:text-accent sm:text-[1.4rem] sm:hyphens-none">
                 {p.title}
@@ -31,7 +31,7 @@ import { url, pad } from '../utils';
               <ul class="mt-5 flex flex-wrap gap-1.5" aria-label="Keywords">
                 {p.keywords.slice(0, 4).map((k) => <li class="tag">{k}</li>)}
               </ul>
-              <span class="mt-auto flex items-center gap-2 pt-6 text-xs font-semibold tracking-[0.08em] uppercase">
+              <span class="mt-auto flex items-center gap-2 pt-6 text-xs font-semibold">
                 Read more <Icon name="arrow" size={14} class="text-accent transition-transform group-hover:translate-x-1" />
               </span>
             </a>

@@ -43,13 +43,13 @@ const groups = [...new Set(items.map((i) => i.group))];
       aria-expanded="true"
       aria-controls="cmdk-list"
     />
-    <kbd class="rounded border border-line bg-surface-2 px-1.5 font-mono text-[0.65rem] text-faint">ESC</kbd>
+    <kbd class="rounded border border-line bg-surface-2 px-1.5 text-xs text-faint">ESC</kbd>
   </div>
   <ul id="cmdk-list" role="listbox" class="max-h-[50vh] overflow-y-auto p-2">
     {
       groups.map((g) => (
         <li role="presentation" data-group={g}>
-          <p class="label px-2 pt-2 pb-1.5 !text-[0.65rem]">{g}</p>
+          <p class="label px-2 pt-2 pb-1.5 !text-xs">{g}</p>
           <ul role="presentation">
             {items
               .filter((i) => i.group === g)
@@ -65,7 +65,7 @@ const groups = [...new Set(items.map((i) => i.group))];
                   class="flex cursor-pointer items-center justify-between gap-3 rounded-md px-2.5 py-2 text-sm text-muted aria-selected:bg-surface-2 aria-selected:text-fg"
                 >
                   <span>{i.label}</span>
-                  {i.hint && <span class="truncate font-mono text-[0.7rem] text-faint">{i.hint}</span>}
+                  {i.hint && <span class="truncate text-[0.7rem] text-faint">{i.hint}</span>}
                 </li>
               ))}
           </ul>
@@ -74,7 +74,7 @@ const groups = [...new Set(items.map((i) => i.group))];
     }
     <li id="cmdk-empty" class="hidden px-3 py-6 text-center text-sm text-faint">No results.</li>
   </ul>
-  <div class="flex items-center gap-4 border-t border-line px-4 py-2 font-mono text-[0.65rem] text-faint">
+  <div class="flex items-center gap-4 border-t border-line px-4 py-2 text-xs text-faint">
     <span>↑↓ navigate</span><span>↵ open</span><span>esc close</span>
   </div>
 </dialog>

@@ -9,18 +9,17 @@ const { sections } = Astro.props;
 
 <nav class="section-nav no-print sticky top-16 z-30 border-b border-line bg-bg/90 backdrop-blur-md" aria-label="On this page">
   <div class="mx-auto flex max-w-6xl items-center gap-3 px-4 sm:px-6">
-    <span class="hidden shrink-0 font-mono text-[0.65rem] tracking-[0.14em] text-faint uppercase md:block">On this page</span>
+    <span class="hidden shrink-0 text-sm text-faint md:block">On this page</span>
     <span class="hidden h-4 w-px shrink-0 bg-line-strong md:block" aria-hidden="true"></span>
     <ol class="snav-list -mx-1 flex min-w-0 flex-1 gap-1 overflow-x-auto px-1 py-2" data-snav>
       {
-        sections.map((s, i) => (
+        sections.map((s) => (
           <li class="shrink-0">
             <a
               href={`#${s.id}`}
               data-snav-link={s.id}
-              class="inline-flex h-9 items-center gap-1.5 rounded-full border border-transparent px-3 font-mono text-xs whitespace-nowrap text-muted transition-colors hover:border-line hover:text-fg data-[active]:border-accent data-[active]:bg-accent data-[active]:text-on-accent"
+              class="inline-flex h-9 items-center border-b-2 border-transparent px-2.5 text-sm whitespace-nowrap text-muted transition-colors hover:text-fg data-[active]:border-accent data-[active]:text-fg"
             >
-              <span class="opacity-60 [[data-active]_&]:opacity-100">{String(i + 1).padStart(2, '0')}</span>
               {s.label}
             </a>
           </li>
@@ -47,13 +46,11 @@ const { sections } = Astro.props;
       const sorted = [...all].sort(([, x], [, y]) =>
         x.compareDocumentPosition(y) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1,
       );
-      let n = 0;
       for (const [a, el] of sorted) {
         const li = a.parentElement!;
         list.appendChild(li);
         const shown = el.offsetParent !== null || getComputedStyle(el).display !== 'none';
         li.hidden = !shown;
-        if (shown) a.querySelector('span')!.textContent = String(++n).padStart(2, '0');
       }
       targets = sorted.filter(([a]) => !a.parentElement!.hidden);
       current?.removeAttribute('data-active');

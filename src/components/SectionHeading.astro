@@ -1,21 +1,15 @@
 ---
+// Section heading: a plain title with an optional action (e.g. a "See all" link) on the right.
 interface Props {
-  index: string;
-  label: string;
+  index?: string; // not shown
+  label?: string; // not shown
   title: string;
   id?: string;
 }
-const { index, label, title, id } = Astro.props;
+const { title, id } = Astro.props;
 ---
 
-<div class="reveal mb-10" id={id}>
-  <div class="flex items-center gap-3">
-    <span class="font-mono text-sm font-medium text-accent">{index}</span>
-    <span class="label !text-fg">{label}</span>
-    <span class="h-px flex-1 bg-line"></span>
-  </div>
-  <div class="mt-5 flex flex-wrap items-end justify-between gap-4">
-    <h2 class="text-3xl leading-[1.05] text-balance sm:text-5xl">{title}</h2>
-    <slot />
-  </div>
+<div class="mb-8 flex flex-wrap items-end justify-between gap-4 border-b border-line pb-4" id={id}>
+  <h2 class="text-2xl leading-tight text-balance sm:text-3xl">{title}</h2>
+  <slot />
 </div>

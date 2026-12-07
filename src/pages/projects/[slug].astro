@@ -72,8 +72,8 @@ const links = [
         <dl class:list={['reveal mt-6 grid grid-cols-1 gap-px min-[360px]:grid-cols-2 overflow-hidden rounded-xl border border-line bg-line', p.metrics.length >= 4 ? 'md:grid-cols-4' : p.metrics.length === 3 ? 'md:grid-cols-3' : 'md:grid-cols-2']}>
           {p.metrics.map((m) => (
             <div class="bg-surface p-5 sm:p-6">
-              <dd class="livery text-[clamp(1.1rem,4.8vw,1.875rem)] normal-case text-fg sm:text-4xl">{m.value}</dd>
-              <dt class="mt-1 font-mono text-[0.7rem] tracking-wider text-faint uppercase">{m.label}</dt>
+              <dd class="text-xl font-semibold tracking-tight text-fg sm:text-2xl">{m.value}</dd>
+              <dt class="mt-1 text-[0.7rem] text-faint">{m.label}</dt>
             </div>
           ))}
         </dl>
@@ -97,7 +97,7 @@ const links = [
                   <figure class="figure reveal">
                     <button
                       type="button"
-                      class="corners block w-full overflow-hidden rounded-lg border border-line bg-surface-2"
+                      class="block w-full overflow-hidden rounded-lg border border-line bg-surface-2"
                       data-zoom={url(g.src)}
                       data-caption={`Fig. ${index + 1}.${i + 1} — ${g.caption}`}
                       aria-label={`Enlarge figure: ${g.caption}`}
@@ -105,7 +105,7 @@ const links = [
                       <img src={url(g.src)} alt={g.alt ?? g.caption} loading="lazy" decoding="async" class="block h-auto w-full bg-white" />
                     </button>
                     <figcaption>
-                      <span class="font-mono text-accent">Fig. {index + 1}.{i + 1}</span> {g.caption}
+                      <span class="text-accent">Fig. {index + 1}.{i + 1}</span> {g.caption}
                     </figcaption>
                   </figure>
                 ))}
@@ -118,19 +118,19 @@ const links = [
       <aside class="order-first lg:order-last">
         <div class="sticky top-32 rounded-xl border border-line bg-surface">
           <div class="flex items-center justify-between border-b border-line px-5 py-3">
-            <span class="label">Spec sheet</span>
+            <span class="label">Details</span>
           </div>
           <dl class="divide-y divide-line">
             {
               spec.map(([k, v]) => (
                 <div class="px-5 py-3">
-                  <dt class="font-mono text-[0.68rem] tracking-wider text-faint uppercase">{k}</dt>
+                  <dt class="text-xs text-faint">{k}</dt>
                   <dd class="mt-0.5 text-sm text-fg">{v}</dd>
                 </div>
               ))
             }
             <div class="px-5 py-3">
-              <dt class="font-mono text-[0.68rem] tracking-wider text-faint uppercase">Tools</dt>
+              <dt class="text-xs text-faint">Skills</dt>
               <dd class="mt-2 flex flex-wrap gap-1.5">
                 {p.tags.map((t) => (
                   <a href={url(`/projects?tool=${encodeURIComponent(t.toLowerCase())}`)} class="tag transition-colors" title={`Other projects using ${t}`}>
@@ -157,15 +157,6 @@ const links = [
               </div>
             )
           }
-          <div class="no-print border-t border-line px-4 py-3">
-            <button
-              type="button"
-              onclick="window.print()"
-              class="flex w-full items-center justify-center gap-2 rounded-md py-1.5 font-mono text-[0.7rem] tracking-wider text-faint uppercase transition-colors hover:text-fg"
-            >
-              <Icon name="download" size={13} /> Print / save as PDF
-            </button>
-          </div>
         </div>
       </aside>
     </div>

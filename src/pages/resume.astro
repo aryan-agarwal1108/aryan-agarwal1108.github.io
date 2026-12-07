@@ -25,10 +25,10 @@ import { url } from '../utils';
       Research labs, club teams, leadership, awards, and the tools I use. Roles with a project link have a full write-up. Grab the PDF for the one-page version.
     </PageHeader>
     <div class="no-print hero-in mt-8 flex flex-wrap gap-3" style="--d:0.4s">
-      <a href={url(site.resume)} download class="inline-flex h-12 items-center gap-2 bg-fg px-6 text-sm font-semibold tracking-[0.06em] text-bg uppercase transition-colors hover:bg-accent hover:text-on-accent">
+      <a href={url(site.resume)} download class="inline-flex h-12 items-center gap-2 bg-fg px-6 text-sm font-semibold text-bg transition-colors hover:bg-accent hover:text-on-accent">
         <Icon name="download" size={16} /> Download PDF
       </a>
-      <a href={url(site.resume)} target="_blank" rel="noopener" class="inline-flex h-12 items-center gap-2 border border-fg px-6 text-sm font-semibold tracking-[0.06em] uppercase transition-colors hover:bg-fg hover:text-bg">
+      <a href={url(site.resume)} target="_blank" rel="noopener" class="inline-flex h-12 items-center gap-2 border border-fg px-6 text-sm font-semibold transition-colors hover:bg-fg hover:text-bg">
         Open PDF <Icon name="external" size={15} />
       </a>
     </div>
@@ -40,12 +40,12 @@ import { url } from '../utils';
       {
         education.map((e) => (
           <div class="reveal card p-6 sm:p-7">
-            <p class="font-mono text-xs tracking-wide text-faint uppercase">{e.date} · {e.location}</p>
+            <p class="text-xs text-faint">{e.date} · {e.location}</p>
             <h3 class="mt-3 text-lg leading-snug font-medium tracking-tight">{e.school}</h3>
             <p class="mt-1 text-sm text-muted">{e.degree}</p>
             {e.subjects && (
               <div class="mt-4">
-                <p class="font-mono text-[0.65rem] tracking-[0.12em] text-faint uppercase">Higher Level subjects</p>
+                <p class="text-xs text-faint">Higher Level subjects</p>
                 <ul class="mt-2 flex flex-wrap gap-1.5">
                   {e.subjects.map((sub) => <li class="tag">{sub}</li>)}
                 </ul>
@@ -89,7 +89,7 @@ import { url } from '../utils';
                   <p class="font-medium text-fg">{r.what}</p>
                   <p class="mt-0.5 text-sm text-muted">{r.detail}</p>
                 </div>
-                <div class="flex items-center gap-3 font-mono text-xs text-faint">
+                <div class="flex items-center gap-3 text-xs text-faint">
                   {r.year}
                   {r.href && <Icon name="arrow" size={14} class="text-faint transition-all group-hover:translate-x-0.5 group-hover:text-accent" />}
                 </div>
@@ -104,7 +104,7 @@ import { url } from '../utils';
   <section class="mx-auto max-w-6xl px-4 py-16 sm:px-6" id="skills">
     <SectionHeading index="06" label="Skills" title="What I work with">
       <p class="max-w-xs text-sm text-muted">
-        Tools with a <span class="font-mono text-accent-2">number</span> link to the projects I used them on.
+        Tools with a <span class="text-accent-2">number</span> link to the projects I used them on.
       </p>
     </SectionHeading>
     <Skills />

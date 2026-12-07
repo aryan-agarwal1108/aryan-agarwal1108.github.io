@@ -9,6 +9,8 @@
    - Blueprint: deep cyanotype blue panels for drawings and covers  */
 :root {
   --bg: #faf8f3;
+  --wash: #ecf0f2; /* cool paper tint at the top of each page */
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .035 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   --surface: #ffffff;
   --surface-2: #f1eee6;
   --border: #e2ddd1;
@@ -22,10 +24,10 @@
   --accent-soft: rgb(194 59 8 / 0.1);
   --accent-2: #1a63c4;
   --accent-2-soft: rgb(26 99 196 / 0.1);
-  --bp: #1f5da3;
-  --bp-deep: #174a86;
-  --bp-ink: #f1f6fd;
-  --bp-line: rgb(241 246 253 / 0.16);
+  --bp: #efece4;
+  --bp-deep: #e6e2d8;
+  --bp-ink: #3b4150;
+  --bp-line: rgb(20 22 28 / 0.06);
   --sky-top: #d8ebfa;
   --ok: #138a43;
   --shadow: 0 1px 0 rgb(20 22 28 / 0.04), 0 18px 40px -24px rgb(20 40 80 / 0.3);
@@ -34,6 +36,8 @@
 
 :root[data-theme='dark'] {
   --bg: #121722;
+  --wash: #1a2436;
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .035 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   --surface: #1a2030;
   --surface-2: #222a3b;
   --border: #2e3749;
@@ -47,10 +51,10 @@
   --accent-soft: rgb(255 106 43 / 0.14);
   --accent-2: #8cc4ff;
   --accent-2-soft: rgb(140 196 255 / 0.14);
-  --bp: #1f5596;
-  --bp-deep: #17457c;
-  --bp-ink: #eef4fc;
-  --bp-line: rgb(238 244 252 / 0.14);
+  --bp: #1d2433;
+  --bp-deep: #192030;
+  --bp-ink: #c9d0dc;
+  --bp-line: rgb(255 255 255 / 0.05);
   --sky-top: #1b2a45;
   --ok: #4fdc8e;
   --shadow: 0 1px 0 rgb(0 0 0 / 0.25), 0 22px 50px -26px rgb(0 0 0 / 0.7);
@@ -76,7 +80,7 @@
   --color-ok: var(--ok);
   --font-sans: 'IBM Plex Sans', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
   --font-mono: 'IBM Plex Mono', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
-  --font-display: 'Archivo', 'IBM Plex Sans', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'IBM Plex Sans', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
   /* Sharper, more technical corners everywhere */
   --radius-md: 0.2rem;
   --radius-lg: 0.25rem;
@@ -95,33 +99,27 @@ html {
 }
 
 body {
+  /* Drafting-paper feel: a fine grain over a soft tint that fades into the page colour */
   background-color: var(--bg);
-  /* A soft "dawn sky" wash at the top of every page */
-  background-image: linear-gradient(180deg, var(--sky-top) 0px, var(--bg) 620px);
-  background-repeat: no-repeat;
+  background-image:
+    var(--grain),
+    linear-gradient(180deg, var(--wash) 0px, var(--bg) 760px);
+  background-repeat: repeat, no-repeat;
+  background-size:
+    180px 180px,
+    100% 760px;
   min-height: 100vh;
   overflow-x: hidden;
   font-feature-settings: 'ss02';
 }
 
-/* Paper grain (very subtle) so flat colors don't feel digital */
-body::before {
-  content: '';
-  position: fixed;
-  inset: 0;
-  z-index: 0;
-  pointer-events: none;
-  opacity: 0.35;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .06 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-}
 
 h1,
 h2,
 .display {
   font-family: var(--font-display);
-  font-stretch: 112%;
-  font-weight: 700;
-  letter-spacing: -0.025em;
+  font-weight: 600;
+  letter-spacing: -0.02em;
 }
 
 ::selection {
@@ -134,27 +132,22 @@ h2,
   outline-offset: 3px;
 }
 
-/* Wide "livery" lettering for the name and big statements */
+/* Large headings: plain sentence case */
 .livery {
   font-family: var(--font-display);
-  font-stretch: 125%;
-  font-weight: 800;
-  text-transform: uppercase;
-  letter-spacing: -0.035em;
-  line-height: 0.88;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1.05;
 }
 /* Keep units like "s" or "km" lowercase in stat numbers */
 .livery.normal-case {
   text-transform: none;
 }
 
-/* Small technical labels */
+/* Small labels */
 .label {
-  font-family: var(--font-mono);
-  font-size: 0.7rem;
+  font-size: 0.8125rem;
   font-weight: 500;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
   color: var(--faint);
 }
 
@@ -198,39 +191,16 @@ h2,
     transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1),
     box-shadow 0.35s;
 }
-.card::after {
-  content: '';
-  position: absolute;
-  left: -1px;
-  top: -1px;
-  height: 3px;
-  width: 0;
-  background: var(--accent);
-  transition: width 0.45s cubic-bezier(0.2, 0.7, 0.2, 1);
-  pointer-events: none;
-  z-index: 4;
-}
 .card:hover {
   border-color: var(--border-strong);
-  transform: translateY(-3px);
   box-shadow: var(--shadow);
-}
-.card:hover::after {
-  width: calc(100% + 2px);
-}
-.card .cover-art {
-  transition: transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
-}
-.card:hover .cover-art {
-  transform: scale(1.04);
 }
 
 /* Tool chips */
 .tag {
-  font-family: var(--font-mono);
-  font-size: 0.68rem;
-  padding: 0.18rem 0.5rem;
-  border-radius: 2px;
+  font-size: 0.75rem;
+  padding: 0.15rem 0.5rem;
+  border-radius: 4px;
   border: 1px solid var(--border);
   background: var(--surface-2);
   color: var(--muted);
@@ -247,18 +217,6 @@ a.skill:hover {
 .bp {
   color: var(--bp-ink);
   background-color: var(--bp);
-  background-image:
-    radial-gradient(ellipse at 30% 0%, rgb(255 255 255 / 0.08), transparent 60%),
-    linear-gradient(var(--bp-line) 1px, transparent 1px),
-    linear-gradient(90deg, var(--bp-line) 1px, transparent 1px),
-    linear-gradient(rgb(232 240 250 / 0.05) 1px, transparent 1px),
-    linear-gradient(90deg, rgb(232 240 250 / 0.05) 1px, transparent 1px);
-  background-size:
-    100% 100%,
-    48px 48px,
-    48px 48px,
-    12px 12px,
-    12px 12px;
 }
 
 .plot {
