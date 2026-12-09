@@ -1,45 +1,43 @@
 ---
-title: SNSPD Optics & Polarization-Based QKD
-short: "SNSPD & BB84 QKD"
-summary: "Built and aligned a superconducting nanowire single-photon detector (SNSPD) setup for the UAE's satellite QKD ground station, with nanopositioner alignment, Raspberry Pi automation, and research on polarization-encoded BB84 receivers."
-result: Single-photon detection for a polarization-based QKD link
+title: SNSPD Receiver Optics & Atmospheric Depolarization
+short: "SNSPD receiver optics"
+summary: "Optical work on superconducting nanowire single-photon detector (SNSPD) receivers, focused on how polarized light depolarizes as it propagates through the atmosphere."
 year: 2024
 category: Quantum
 art: Detector
-tags: [Optical Alignment, Quantum Optics, SolidWorks, Python, Raspberry Pi]
+tags: [Quantum Optics, Polarization Optics, Optical Alignment, Python, SolidWorks]
 featured: false
 order: 5
 started: '2024-07'
 ended: '2024-08'
 role: Junior Research Intern
-org: Technology Innovation Institute (ADQOGS)
+org: Technology Innovation Institute
 timeline: Jul 2024 – Aug 2024
 metrics:
   - { value: "Youngest", label: "Quantum researcher at TII" }
-  - { value: "BB84", label: "Polarization-encoded QKD protocol" }
 ---
 
 <!--
-  TODO (Aryan): add a CAD render of the opto-mechanical interfaces under `gallery:`,
+  TODO (Aryan): add a CAD render of the opto-mechanical mounts under `gallery:`,
   and any detail you're allowed to share about the photon-absorption mechanism.
 -->
 
 ## The goal
 
-Quantum key distribution (QKD) lets two parties share an encryption key whose security comes from quantum mechanics: measuring a photon disturbs its state, so an eavesdropper leaves detectable errors behind. In **polarization-based BB84**, each bit is encoded in one of four photon polarization states drawn from two conjugate bases, horizontal/vertical (H/V) and diagonal/anti-diagonal (D/A). On a satellite-to-ground link, the receiver has to resolve those states at the single-photon level after the light has crossed the atmosphere.
+Single-photon receivers built around superconducting nanowire single-photon detectors (SNSPDs) are used in free-space quantum optics, where information is often carried in the polarization of individual photons. As light propagates through the atmosphere, scattering partly depolarizes it, and those depolarized photons show up as errors at the receiver.
 
-At TII, as the institute's youngest quantum researcher, I worked on this for the **Abu Dhabi Quantum Optical Ground Station (ADQOGS)**.
+At TII's Quantum Research Center, as its youngest quantum researcher, I did optical work on SNSPD receivers, mainly on this depolarization.
 
 ## My part
 
-- Built a **superconducting nanowire single-photon detector (SNSPD)** setup for ADQOGS
-- **Aligned the optics with nanopositioners** to couple light onto the detector
-- Programmed a **Raspberry Pi in Python** to automate the setup
-- Designed and fabricated **custom opto-mechanical interfaces in SolidWorks** to integrate the detector with the **cryostat**
-- Researched **polarization-based QKD**, focusing on **BB84 receivers**, and investigated a **novel photon-absorption mechanism** for the detector
+- Did optical work on **SNSPD receiver** setups, focused on the **depolarization of light during atmospheric propagation**
+- **Aligned the receiver optics with nanopositioners** to couple light onto the detector
+- Automated measurements in **Python on a Raspberry Pi**
+- Designed and fabricated **custom opto-mechanical mounts in SolidWorks**
+- Investigated a **novel photon-absorption mechanism** for the detector
 
 ## The physics behind it
 
-An SNSPD is a thin superconducting nanowire, cooled in a cryostat and biased just below its critical current. When a single photon is absorbed, it breaks superconductivity in a small hotspot, the wire briefly turns resistive, and that produces a voltage pulse: a detection event. How well the optics couple light onto the nanowire, and how efficiently the wire absorbs it, set the detector's **system detection efficiency**. That is why sub-micron alignment with nanopositioners and rigid opto-mechanical mounts matter so much. Its **dark-count rate** (clicks with no photon) and **timing jitter** set the noise floor.
+An SNSPD is a thin superconducting nanowire, cooled in a cryostat and biased just below its critical current. When a single photon is absorbed, it breaks superconductivity in a small hotspot, the wire briefly turns resistive, and that produces a voltage pulse: a detection event. How well the optics couple light onto the nanowire, and how efficiently the wire absorbs it, set the detector's **system detection efficiency**. That is why sub-micron alignment with nanopositioners and rigid opto-mechanical mounts matter so much.
 
-In polarization-based QKD, every lost photon lowers the key rate, and every false click or polarization error raises the **quantum bit error rate (QBER)**, which limits how much secure key can be distilled. Satellite links feel both effects most, because so few photons reach the ground. The same problem, polarization getting scrambled on its way through the air, is what my [research paper on atmospheric depolarization](/projects/atmospheric-depolarization) looks at.
+When polarized light crosses the atmosphere, scattering from aerosols and water droplets rotates the polarization of part of the beam and lowers its **degree of polarization**. In a polarization-encoded measurement, a depolarized photon can land in the wrong detector channel, which raises the error rate no matter how good the detector is. My [research paper on atmospheric depolarization](/projects/atmospheric-depolarization) measures the same effect in the lab, as a function of temperature.

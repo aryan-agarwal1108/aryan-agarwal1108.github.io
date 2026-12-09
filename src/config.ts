@@ -167,12 +167,12 @@ export const experience: Experience[] = [
     end: 'Aug 2024',
     location: 'Abu Dhabi, UAE',
     bullets: [
-      "Contributed to satellite quantum key distribution research for the Abu Dhabi Quantum Optical Ground Station (ADQOGS) as the Quantum Research Center's youngest intern.",
-      'Built a superconducting nanowire single-photon detector (SNSPD) setup, aligning optics with nanopositioners and automating control in Python on a Raspberry Pi.',
-      'Designed and fabricated custom opto-mechanical interfaces in SolidWorks for detector–cryostat integration.',
-      'Researched polarization-based QKD with a focus on BB84 receivers.',
+      "Performed optical work on superconducting nanowire single-photon detector (SNSPD) receivers as the Quantum Research Center's youngest intern.",
+      'Focused on the depolarization of light during atmospheric propagation and its effect on polarization-encoded single-photon detection.',
+      'Aligned receiver optics with nanopositioners and automated measurements in Python on a Raspberry Pi.',
+      'Designed and fabricated custom opto-mechanical mounts in SolidWorks.',
     ],
-    tags: ['Quantum Optics', 'SolidWorks', 'QKD', 'Python', 'Raspberry Pi'],
+    tags: ['Quantum Optics', 'Polarization Optics', 'Optical Alignment', 'Python', 'SolidWorks'],
     projects: ['snspd-qkd'],
   },
 ];
@@ -493,7 +493,7 @@ export const filterSkills: { key: string; label: string; tags: string[] }[] = [
   { key: 'programming', label: 'Programming', tags: ['Python', 'NumPy', 'Matplotlib', 'Raspberry Pi'] },
   { key: 'data', label: 'Data Analysis', tags: ['Data Analysis', 'Uncertainty Analysis'] },
   { key: 'design', label: 'Design & Fabrication', tags: ['Mechanical Design', 'Pneumatic System Design', 'Aircraft Design', '3D Printing', 'Balsa & Foam Fabrication', 'Epoxy Bonding', 'Prototyping'] },
-  { key: 'lab', label: 'Experimental Physics', tags: ['Experimental Design', 'Polarimetry', 'Quantum Optics', 'Optical Alignment'] },
+  { key: 'lab', label: 'Experimental Physics', tags: ['Experimental Design', 'Polarimetry', 'Polarization Optics', 'Quantum Optics', 'Optical Alignment'] },
   { key: 'quantum-ml', label: 'Quantum Computing & ML', tags: ['Qiskit', 'PennyLane', 'TensorFlow', 'Explainable AI', 'Reinforcement Learning'] },
 ];
 
