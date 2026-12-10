@@ -208,21 +208,22 @@ export const leadership: Experience[] = [
     role: 'Founder & President',
     org: 'Erudios',
     href: 'https://erudios.vercel.app',
-    start: 'Aug 2023',
-    end: 'Sep 2026',
-    location: 'Dubai, UAE',
+    start: 'Mar 2023',
+    end: 'Jun 2026',
+    location: 'Dubai, UAE (remote)',
     bullets: [
-      'Founded a free global research-mentorship program connecting 1,000+ high school students with 200+ mentors from universities including Princeton and Penn.',
-      'Supported program participants in publishing 150+ research papers.',
-      'Organized annual global research competitions with 450+ participants and $500 in prizes, judged by faculty and students from Cambridge, Carnegie Mellon, and Cornell.',
+      'Founded a free online platform that makes high school research accessible to every student.',
+      'Supported 40+ student research projects, with 750+ students taking part across all programs.',
+      'Built a mentor network for the Erudios Research Scholars program with undergraduates from Princeton, UPenn, Harvard, UMD, NYU, and Columbia.',
+      'Hosted research competitions judged by faculty and students from Cambridge, Carnegie Mellon, and Cornell, with prizes including free mentorship from a PhD student.',
     ],
   },
   {
     role: 'World Science Scholar (2024–25 cohort)',
     org: 'World Science Festival',
-    start: 'Jun 2024',
-    end: 'Jun 2025',
-    location: 'New York, USA',
+    start: 'Jul 2024',
+    end: 'Jul 2025',
+    location: 'Remote',
     bullets: [
       'Selected as one of 52 students worldwide for advanced coursework and projects in theoretical physics, mathematics, and computation.',
       'Studied under scientists including Brian Greene, Stephen Wolfram, and Cumrun Vafa.',
@@ -537,8 +538,8 @@ export const skills: { group: string; items: string[] }[] = [
 // Highlights shown as big numbers on the About page. All are from the resume.
 export const highlights: { value: string; label: string }[] = [
   { value: '1 of 52', label: 'World Science Scholars picked worldwide' },
-  { value: '1,000+', label: 'High schoolers mentored through Erudios' },
-  { value: '150+', label: 'Papers published by Erudios students' },
+  { value: '750+', label: 'Students in Erudios programs' },
+  { value: '40+', label: 'Research projects supported by Erudios' },
   { value: '40/45', label: 'IB Diploma' },
 ];
 
