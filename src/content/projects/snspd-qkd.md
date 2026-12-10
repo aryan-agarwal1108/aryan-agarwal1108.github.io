@@ -31,10 +31,12 @@ At TII's Quantum Research Center, as its youngest quantum researcher, I did opti
 ## My part
 
 - Did optical work on **SNSPD receiver** setups, focused on the **depolarization of light during atmospheric propagation**
+- Investigated how **beam coherence** affects depolarization, and derived **theoretical equations for the intensity efficiency of Gaussian beams**
 - **Aligned the receiver optics with nanopositioners** to couple light onto the detector
 - Automated measurements in **Python on a Raspberry Pi**
 - Designed and fabricated **custom opto-mechanical mounts in SolidWorks**
 - Investigated a **novel photon-absorption mechanism** for the detector
+- Worked alongside **PhD researchers** from institutions around the world
 
 ## The physics behind it
 

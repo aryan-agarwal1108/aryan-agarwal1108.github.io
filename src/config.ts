@@ -131,6 +131,20 @@ export const experience: Experience[] = [
     projects: ['fuel-grain-spin-caster'],
   },
   {
+    role: 'Explore Engineering Program (virtual job simulation)',
+    org: 'GE Aerospace',
+    start: 'Sep 2026',
+    end: 'Oct 2026',
+    location: 'Remote',
+    bullets: [
+      'Evaluated alternative energy sources for next-generation aircraft propulsion systems.',
+      'Compared propulsion energy sources on cost, energy density, storage requirements, and design trade-offs.',
+      'Researched how bypass and compression ratios affect turbofan efficiency, noise, emissions, and design constraints.',
+      'Developed a technical presentation on key propulsion design limitations and engineering trade-offs.',
+    ],
+    tags: ['Aircraft Propulsion', 'Turbofan Analysis', 'Trade Studies', 'Technical Communication'],
+  },
+  {
     role: 'Visiting Researcher',
     org: 'NYU Abu Dhabi, CAIR Lab',
     start: 'Jan 2025',
@@ -169,11 +183,22 @@ export const experience: Experience[] = [
     bullets: [
       "Performed optical work on superconducting nanowire single-photon detector (SNSPD) receivers as the Quantum Research Center's youngest intern.",
       'Focused on the depolarization of light during atmospheric propagation and its effect on polarization-encoded single-photon detection.',
+      'Investigated the effect of beam coherence on depolarization and derived theoretical equations for the intensity efficiency of Gaussian beams.',
       'Aligned receiver optics with nanopositioners and automated measurements in Python on a Raspberry Pi.',
       'Designed and fabricated custom opto-mechanical mounts in SolidWorks.',
+      'Collaborated with PhD researchers from institutions around the world on quantum-optics projects.',
     ],
     tags: ['Quantum Optics', 'Polarization Optics', 'Optical Alignment', 'Python', 'SolidWorks'],
     projects: ['snspd-qkd'],
+  },
+  {
+    role: 'Engineering Intern',
+    org: 'Zywa (YC W22)',
+    start: 'Aug 2023',
+    end: 'Sep 2023',
+    location: 'Dubai, UAE',
+    bullets: ['Worked on machine learning and chatbot development at a Y Combinator–backed startup.'],
+    tags: ['Machine Learning', 'Chatbot Development'],
   },
 ];
 
@@ -231,8 +256,8 @@ export const leadership: Experience[] = [
   {
     role: 'President of the General Assemblies',
     org: 'DIAMUN, Dubai International Academy Model UN',
-    start: '2024',
-    end: '2025',
+    start: 'Aug 2024',
+    end: 'Jun 2025',
     location: 'Dubai, UAE',
     bullets: [
       'Co-organized the largest THIMUN-affiliated Model UN conference in the MENA region, with 600+ delegates from 20+ schools across 10 countries and $100K in revenue.',
@@ -502,9 +527,9 @@ export const skills: { group: string; items: string[] }[] = [
   { group: 'CAD & Engineering Software', items: ['SolidWorks', 'Siemens NX', 'ANSYS Fluent', 'OpenRocket'] },
   { group: 'Design & Manufacturing', items: ['Engineering Drawings', '3D Printing', 'Assembly', 'GD&T', 'Balsa & Foam Fabrication'] },
   { group: 'Simulation & Analysis', items: ['FEA', 'CFD', 'Heat Transfer Analysis', 'Aerodynamic Modeling', 'BEMT', 'Flight Simulation'] },
-  { group: 'Programming & Tools', items: ['Python', 'NumPy', 'Matplotlib', 'C++', 'Java', 'PennyLane', 'TensorFlow', 'Qiskit', 'Arduino'] },
+  { group: 'Programming & Tools', items: ['Python', 'NumPy', 'Matplotlib', 'C++', 'Java', 'PennyLane', 'TensorFlow', 'Qiskit', 'Arduino', 'Machine Learning'] },
   { group: 'Physics & Lab', items: ['Experimental Physics', 'Polarimetry', 'Mie Scattering', 'Quantum Optics', 'Photonics', 'Vernier LabQuest', 'Uncertainty Analysis'] },
-  { group: 'Aerospace', items: ['Aircraft Design', 'Weight & Balance Analysis', 'Hybrid Propulsion', 'Model Rocketry', 'Propeller Slipstream Analysis', 'Aircraft Performance Analysis'] },
+  { group: 'Aerospace', items: ['Aircraft Design', 'Weight & Balance Analysis', 'Hybrid Propulsion', 'Model Rocketry', 'Propeller Slipstream Analysis', 'Aircraft Performance Analysis', 'Aircraft Propulsion'] },
   { group: 'Languages', items: ['English (Native)', 'Hindi (Native)', 'Spanish (B1)', 'German (A2)', 'French (A2)', 'Arabic (A2)'] },
 ];
 
@@ -530,6 +555,7 @@ export const now: string[] = [
 export const updates: { date: string; text: string; href?: string; upcoming?: boolean }[] = [
   { date: 'Jan 2027', text: 'Starting undergraduate research at CHESS, UIUC’s hypersonics and entry systems center.', href: '/resume#experience', upcoming: true },
   { date: 'Nov 2026', text: 'Writing up the PA-28 blown-wing BEMT model as a research paper.', href: '/papers/pa28-blown-wing' },
+  { date: 'Oct 2026', text: "Completed GE Aerospace's Explore Engineering program, a virtual job simulation on next-generation propulsion trade-offs.", href: '/resume#experience' },
   { date: 'Fall 2026', text: 'Simulated, built, and flew a model rocket and built a high-aspect-ratio glider in AE 100.', href: '/projects/model-rocket' },
   { date: 'Aug 2026', text: 'Started at UIUC and joined the ISS Hybrid team and the Midwest Nice Aerospace Group.', href: '/projects/fuel-grain-spin-caster' },
   { date: 'May 2026', text: 'Finished the IB Diploma with 40/45.', href: '/about#education' },
