@@ -113,6 +113,7 @@ export const experience: Experience[] = [
     bullets: [
       'Developing Python aerodynamic models of a Piper PA-28 blown wing using blade-element momentum theory (BEMT).',
       'Simulating propeller slipstream effects and lift augmentation to evaluate thrust, power loading, and takeoff performance.',
+      'Co-authored a journal paper with Dr. Elle Wroblewski comparing electric wing blowing with equivalent thrust on a Piper Archer (in journal submission).',
     ],
     tags: ['Python', 'BEMT', 'Aerodynamic Modeling'],
     projects: ['pa28-blown-wing'],
@@ -384,6 +385,7 @@ export const papers: Paper[] = [
     title: 'Mission-Coupled Assessment of Electric Wing Blowing Versus Equivalent Thrust for a Piper Archer-Class Aircraft',
     subject: 'Aerodynamics · Aircraft Performance',
     year: '2026',
+    status: 'In journal submission',
     authors: 'Aryan Agarwal and Elle Wroblewski · Midwest Nice Aerospace Group, UIUC',
     pages: 19,
     abstract:
@@ -558,7 +560,7 @@ export const now: string[] = [
 // `upcoming: true` marks something that hasn't happened yet.
 export const updates: { date: string; text: string; href?: string; upcoming?: boolean }[] = [
   { date: 'Jan 2027', text: 'Starting undergraduate research at CHESS, UIUC’s hypersonics and entry systems center.', href: '/resume#experience', upcoming: true },
-  { date: 'Dec 2026', text: 'Finished my blown-wing paper with Dr. Elle Wroblewski: electric wing blowing versus equivalent thrust on a Piper Archer.', href: '/papers/pa28-blown-wing' },
+  { date: 'Dec 2026', text: 'Finished my blown-wing paper with Dr. Elle Wroblewski (electric wing blowing versus equivalent thrust on a Piper Archer) and started submitting it to journals.', href: '/papers/pa28-blown-wing' },
   { date: 'Oct 2026', text: "Completed GE Aerospace's Explore Engineering program, a virtual job simulation on next-generation propulsion trade-offs.", href: '/resume#experience' },
   { date: 'Fall 2026', text: 'Simulated, built, and flew a model rocket and built a high-aspect-ratio glider in AE 100.', href: '/projects/model-rocket' },
   { date: 'Aug 2026', text: 'Started at UIUC and joined the ISS Hybrid team and the Midwest Nice Aerospace Group.', href: '/projects/fuel-grain-spin-caster' },

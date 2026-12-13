@@ -24,7 +24,7 @@ metrics:
   - { value: "~40 kW", label: "Onset of diminishing returns" }
 ---
 
-**[Read the paper (PDF, 19 pages)](/files/Agarwal_Wroblewski_Blown_Wing_Paper.pdf)**: *Mission-Coupled Assessment of Electric Wing Blowing Versus Equivalent Thrust for a Piper Archer-Class Aircraft*, with Dr. Elle Wroblewski.
+**[Read the paper (PDF, 19 pages)](/files/Agarwal_Wroblewski_Blown_Wing_Paper.pdf)**: *Mission-Coupled Assessment of Electric Wing Blowing Versus Equivalent Thrust for a Piper Archer-Class Aircraft*, with Dr. Elle Wroblewski. The paper is written and being submitted to journals.
 
 ## The goal
 
