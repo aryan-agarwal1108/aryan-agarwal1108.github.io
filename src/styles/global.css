@@ -596,3 +596,18 @@ main [id] {
 #progress {
   display: none !important;
 }
+
+/* Home bio: serif lines with quiet inline links */
+.bio p,
+.bio h1 {
+  font-family: var(--font-display);
+}
+.bio p a {
+  color: var(--accent);
+  text-decoration: none;
+  transition: color 0.15s;
+}
+.bio p a:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}

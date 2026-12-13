@@ -380,20 +380,23 @@ export type Paper = {
 export const papers: Paper[] = [
   {
     slug: 'pa28-blown-wing',
-    short: "BEMT blown-wing lift model",
-    title: 'Modeling Propeller-Induced Lift Augmentation on a Piper PA-28 Blown Wing Using Blade-Element Momentum Theory',
-    subject: 'Aerodynamics · Modeling',
-    year: '2026–27',
-    status: 'In progress',
+    short: 'Blown-wing mission analysis',
+    title: 'Mission-Coupled Assessment of Electric Wing Blowing Versus Equivalent Thrust for a Piper Archer-Class Aircraft',
+    subject: 'Aerodynamics · Aircraft Performance',
+    year: '2026',
+    authors: 'Aryan Agarwal and Elle Wroblewski · Midwest Nice Aerospace Group, UIUC',
+    pages: 19,
     abstract:
-      "Develops a Python blade-element momentum theory (BEMT) model of a Piper PA-28 propeller to predict slipstream velocity and the resulting lift augmentation on the blown wing sections. Coupling blade-element aerodynamics with momentum theory yields thrust and induced velocity, which feed estimates of power loading and takeoff performance.",
-    findingsLabel: 'Scope',
+      'Electric high-lift propellers mounted ahead of a wing increase its low-speed lift, but they also add thrust, mass, drag, and energy demand, so a shorter takeoff alone does not justify blowing. This paper quantifies the aircraft-level value of wing blowing for a Piper Archer III-class aircraft by comparing each blown design with an equal-thrust, equal-mass control whose slipstream does not reach the wing. A momentum-theory slipstream model with a finite-jet-height correction drives a spanwise-nonuniform lifting line inside a time-marching mission simulation, the propeller battery is sized for every design, and the slipstream parameters are checked against X-57 propeller data and a CFD surrogate.',
+    findingsLabel: 'Key results',
     findings: [
-      'BEMT propeller model coupling blade-element lift and drag with momentum theory to solve for thrust and slipstream velocity.',
-      'Slipstream-to-wing coupling to estimate lift augmentation on the blown sections of the wing.',
-      'Evaluation of thrust, power loading, and takeoff performance with and without blowing.',
+      'With 80 kW of blowing over half the exposed semispan, the distance to clear a 50 ft obstacle falls from 373 m to 204 m, for 86 kg of added mass and 5.5% more mission energy.',
+      'The equal-thrust control needs 238 m, so blowing the wing itself shortens the takeoff by 14% of the control distance, and by 22% at 150 kW and 80% coverage.',
+      'The marginal takeoff benefit falls below a quarter of its peak near 40 kW; blowing 35–50% of the exposed semispan with 20–40 kW is the preferred trade-off.',
+      'Lowering the aerodynamic stall speed requires wide blown-span coverage rather than more power.',
     ],
-    keywords: ['Blown wing', 'BEMT', 'Propeller slipstream', 'Lift augmentation', 'Takeoff performance'],
+    keywords: ['Blown wing', 'Lifting-line theory', 'Actuator disk', 'Mission simulation', 'Takeoff performance'],
+    pdf: '/files/Agarwal_Wroblewski_Blown_Wing_Paper.pdf',
     project: '/projects/pa28-blown-wing',
   },
   {
@@ -555,7 +558,7 @@ export const now: string[] = [
 // `upcoming: true` marks something that hasn't happened yet.
 export const updates: { date: string; text: string; href?: string; upcoming?: boolean }[] = [
   { date: 'Jan 2027', text: 'Starting undergraduate research at CHESS, UIUC’s hypersonics and entry systems center.', href: '/resume#experience', upcoming: true },
-  { date: 'Nov 2026', text: 'Writing up the PA-28 blown-wing BEMT model as a research paper.', href: '/papers/pa28-blown-wing' },
+  { date: 'Dec 2026', text: 'Finished my blown-wing paper with Dr. Elle Wroblewski: electric wing blowing versus equivalent thrust on a Piper Archer.', href: '/papers/pa28-blown-wing' },
   { date: 'Oct 2026', text: "Completed GE Aerospace's Explore Engineering program, a virtual job simulation on next-generation propulsion trade-offs.", href: '/resume#experience' },
   { date: 'Fall 2026', text: 'Simulated, built, and flew a model rocket and built a high-aspect-ratio glider in AE 100.', href: '/projects/model-rocket' },
   { date: 'Aug 2026', text: 'Started at UIUC and joined the ISS Hybrid team and the Midwest Nice Aerospace Group.', href: '/projects/fuel-grain-spin-caster' },

@@ -24,25 +24,41 @@ const button =
     { id: 'contact', label: 'Contact' },
   ]}
 >
-  <!-- Intro -->
-  <section class="mx-auto max-w-6xl px-4 pt-14 pb-12 sm:px-6 sm:pt-20" id="intro">
-    <p class="inline-flex items-center gap-2 text-sm text-muted">
-      <span class="size-2 rounded-full bg-[var(--ok)]" aria-hidden="true"></span>
-      {site.status.text}
-    </p>
-    <h1 class="mt-5 text-4xl leading-tight tracking-tight sm:text-6xl">{site.name}</h1>
-    <p class="mt-3 text-lg text-fg sm:text-xl">
-      Aerospace Engineering & Physics, University of Illinois Urbana-Champaign
-    </p>
-    <p class="mt-4 max-w-2xl leading-relaxed text-muted">{site.tagline}</p>
-    <div class="mt-8 flex flex-wrap items-center gap-3">
-      <a href="#projects" class:list={[button, 'bg-fg text-bg hover:bg-accent hover:text-on-accent']}>View projects</a>
-      <a href={url('/resume')} class:list={[button, 'border border-line-strong hover:border-fg']}>Resume</a>
-      <a href={url('/contact')} class:list={[button, 'border border-line-strong hover:border-fg']}>Contact</a>
-      <span class="ml-1 flex items-center">
-        <a href={site.links.linkedin} target="_blank" rel="noopener" aria-label="LinkedIn" class="grid size-11 place-items-center text-muted transition-colors hover:text-fg"><Icon name="linkedin" size={18} /></a>
-        <a href={site.links.github} target="_blank" rel="noopener" aria-label="GitHub" class="grid size-11 place-items-center text-muted transition-colors hover:text-fg"><Icon name="github" size={19} /></a>
-      </span>
+  <!-- Intro: a short bio in the style of a personal homepage, with links into the rest of the site -->
+  <section class="mx-auto flex max-w-6xl items-center px-4 py-14 sm:px-6 lg:min-h-[calc(100vh-7.5rem)] lg:py-10" id="intro">
+    <div class="grid w-full items-center gap-12 lg:grid-cols-[minmax(0,1fr)_19rem] lg:gap-16">
+      <div class="bio">
+        <h1 class="text-[2.6rem] leading-none font-normal tracking-tight sm:text-5xl">{site.name}</h1>
+        <p class="mt-3 text-sm text-[var(--ok)] italic">{site.status.text}</p>
+        <div class="mt-8 space-y-3.5 text-[1.075rem] leading-relaxed text-fg sm:text-lg">
+          <p>I'm a first-year studying aerospace engineering &amp; physics at <a href="https://aerospace.illinois.edu/" target="_blank" rel="noopener">UIUC</a></p>
+          <p>I grew up in Dubai and graduated from Dubai International Academy with the <a href={url('/about#education')}>IB Diploma</a></p>
+          <p>Currently, I'm modeling a <a href={url('/projects/pa28-blown-wing')}>blown-wing PA-28</a> and building a <a href={url('/projects/fuel-grain-spin-caster')}>fuel-grain spin-caster</a> for a hybrid rocket</p>
+          <p>In January, I start hypersonics research at <a href="https://chess.grainger.illinois.edu/" target="_blank" rel="noopener">CHESS</a></p>
+          <p>Previously, I designed an <a href={url('/projects/evtol-water-landing')}>eVTOL flotation system</a> at NYU Abu Dhabi and worked on <a href={url('/projects/snspd-qkd')}>single-photon receiver optics</a> at TII</p>
+          <p>I founded <a href="https://erudios.vercel.app" target="_blank" rel="noopener">Erudios</a>, a free research platform for high schoolers</p>
+          <p>I'm a <a href={url('/resume#leadership')}>World Science Scholar</a> &amp; a <a href={url('/papers/cern-bl4s-cp-violation')}>CERN Beamline for Schools</a> top-50 finalist</p>
+          <p>More: my <a href="#projects">projects</a>, <a href={url('/papers')}>papers</a>, and <a href={url('/resume')}>resume</a></p>
+        </div>
+        <div class="mt-8 -ml-2.5 flex items-center">
+          <a href={site.links.linkedin} target="_blank" rel="noopener" aria-label="LinkedIn" class="grid size-11 place-items-center text-muted transition-colors hover:text-fg"><Icon name="linkedin" size={18} /></a>
+          <a href={site.links.github} target="_blank" rel="noopener" aria-label="GitHub" class="grid size-11 place-items-center text-muted transition-colors hover:text-fg"><Icon name="github" size={19} /></a>
+          <a href={`mailto:${site.email}`} aria-label="Email" class="grid size-11 place-items-center text-muted transition-colors hover:text-fg"><Icon name="mail" size={19} /></a>
+        </div>
+      </div>
+
+      <figure class="mx-auto w-full max-w-[19rem]">
+        <img
+          src={url('/images/ee-setup-bench.jpg')}
+          alt="Polarimeter bench with a laser, two polarizing filters, a clamped beaker of milk–water solution, and a light sensor"
+          width="499"
+          height="733"
+          class="block h-auto w-full rounded-lg border border-line"
+        />
+        <figcaption class="mt-2 text-xs leading-snug text-faint">
+          My polarimetry setup for measuring how temperature affects atmospheric depolarization. <a href={url('/projects/atmospheric-depolarization')} class="underline decoration-line-strong underline-offset-2 hover:text-fg">Read more</a>
+        </figcaption>
+      </figure>
     </div>
   </section>
 

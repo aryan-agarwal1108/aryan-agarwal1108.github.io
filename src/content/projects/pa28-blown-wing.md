@@ -1,11 +1,11 @@
 ---
 title: PA-28 Blown-Wing Aerodynamic Model
-short: "BEMT blown-wing model"
-summary: "Python blade-element momentum theory (BEMT) model of a Piper PA-28's propeller slipstream, predicting blown-wing lift augmentation, power loading, and takeoff performance."
-result: Models lift gain, thrust, and takeoff performance
+short: "Blown-wing mission model"
+summary: "Mission-coupled model of electric wing blowing on a Piper Archer: actuator-disk slipstreams drive a spanwise lifting line inside a time-marching mission simulation, compared against an equal-thrust control."
+result: Takeoff distance to 50 ft cut from 373 m to 204 m (80 kW, 50% coverage)
 year: 2026
 category: Aerodynamics
-tags: [Python, BEMT, Aerodynamic Modeling, Aircraft Performance Analysis, Numerical Methods]
+tags: [Python, Aerodynamic Modeling, Lifting-Line Theory, Aircraft Performance Analysis, Numerical Methods]
 featured: true
 order: 1
 started: '2026-08'
@@ -15,29 +15,32 @@ org: Midwest Nice Aerospace Group
 timeline: Aug 2026 – Present
 status: In progress
 supervisor: Dr. Elle Wroblewski
+links:
+  paper: /files/Agarwal_Wroblewski_Blown_Wing_Paper.pdf
+metrics:
+  - { value: "373 → 204 m", label: "Takeoff distance to 50 ft" }
+  - { value: "14%", label: "Shorter than the equal-thrust control" }
+  - { value: "86 kg", label: "Added system mass" }
+  - { value: "~40 kW", label: "Onset of diminishing returns" }
 ---
 
-<!--
-  TODO (Aryan): flesh this page out when you can. Good additions:
-  - A plot from your model (lift vs. airspeed, blown vs. unblown), added under `gallery:` with a caption
-  - Key numbers in `metrics:` (e.g. lift increase, takeoff-distance change)
-  - A "Results" and a "What I'd do differently" section
--->
+**[Read the paper (PDF, 19 pages)](/files/Agarwal_Wroblewski_Blown_Wing_Paper.pdf)**: *Mission-Coupled Assessment of Electric Wing Blowing Versus Equivalent Thrust for a Piper Archer-Class Aircraft*, with Dr. Elle Wroblewski.
 
 ## The goal
 
-On a blown wing, the propellers sit in front of the wing and push faster-moving air over it, so the wing makes more lift at low speed. That matters for short takeoffs, and for newer aircraft designs that spread lots of small electric propellers along the wing. With the Midwest Nice Aerospace Group, supervised by Dr. Elle Wroblewski, I'm modeling how much of a difference this makes on a Piper PA-28.
-
-## My part
-
-- Wrote Python aerodynamic models of the blown wing using **blade-element momentum theory (BEMT)**
-- Simulated the **propeller slipstream** and the extra lift it creates
-- Used the results to look at **thrust**, **power loading**, and **takeoff performance**
+On a blown wing, electric propellers sit ahead of the wing and push faster air over it, so the wing makes more lift at low speed. But the same propellers also add thrust, mass, drag, and energy use, so a shorter takeoff alone doesn't prove that blowing the wing is worth it. With the Midwest Nice Aerospace Group, supervised by Dr. Elle Wroblewski, I asked whether blowing the wing of an existing light aircraft, a Piper Archer III, beats simply adding the same propellers where their slipstream doesn't reach the wing.
 
 ## How the model works
 
-BEMT treats each propeller blade as a stack of thin airfoil slices and works out the lift and drag on each one. It pairs that with momentum theory, which treats the whole propeller as a disk that speeds up the air passing through it. Solving the two together gives the thrust and the speed of the slipstream, and that slipstream speed is what drives the extra lift on the part of the wing behind each propeller.
+- An **actuator-disk (momentum-theory) slipstream model** with a finite-jet-height correction sets the velocity behind each of eight high-lift propellers
+- A **spanwise-nonuniform lifting line** (50 panels per semispan) turns those slipstreams into lift, with a critical-section stall model
+- A **time-marching mission simulation** (fourth-order Runge–Kutta) flies takeoff, climb, cruise, and landing, and **resizes the propeller battery** for every design until it converges
+- Every blown design is compared with an **equal-thrust, equal-mass control** that isolates the value of blowing itself
+- Slipstream parameters were checked against **X-57 propeller data** and a **CFD-derived surrogate**, and the unblown aircraft was calibrated against published PA-28-181 performance
 
-## The paper
+## What we found
 
-I'm writing this work up as a paper, **[Modeling Propeller-Induced Lift Augmentation on a Piper PA-28 Blown Wing Using Blade-Element Momentum Theory](/papers/pa28-blown-wing)**. It's still in progress, and the abstract and scope are on my [Papers](/papers) page.
+- With 80 kW over half the exposed semispan, the distance to clear a 50 ft obstacle falls from **373 m to 204 m**, for **86 kg** of added mass and **5.5%** more mission energy
+- Most of that improvement comes from the propellers' thrust: blowing the wing itself is worth **14%** of the control distance, rising to **22%** at 150 kW and 80% coverage
+- The takeoff benefit per kilowatt saturates near **40 kW**, while the energy cost keeps rising, so **20–40 kW blowing 35–50% of the semispan** is the preferred trade-off
+- Lowering the stall speed takes **wide blown-span coverage**, not more power
