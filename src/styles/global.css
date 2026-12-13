@@ -572,7 +572,7 @@ a.skill:hover {
 
 /* Jump targets clear the sticky header and the "On this page" bar */
 main [id] {
-  scroll-margin-top: 8rem;
+  scroll-margin-top: 8.5rem;
 }
 
 /* ── Toned-down decoration ─────────────────────────────────

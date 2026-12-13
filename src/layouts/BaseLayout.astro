@@ -14,9 +14,11 @@ interface Props {
   image?: string;
   // Sections for the "On this page" jump bar (shown when there are 2 or more)
   sections?: { id: string; label: string }[];
+  // Leave the footer off (the home page is a single screen)
+  hideFooter?: boolean;
 }
 
-const { title, description = site.description, image = '/og.png', sections = [] } = Astro.props;
+const { title, description = site.description, image = '/og.png', sections = [], hideFooter = false } = Astro.props;
 const fullTitle = title ? `${title} — ${site.name}` : `${site.name} — ${site.title}`;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const fontsHref =
@@ -78,7 +80,7 @@ const ogImage = new URL(url(image), Astro.site);
     <main id="main" class="relative z-10">
       <slot />
     </main>
-    <Footer />
+    {!hideFooter && <Footer />}
     <CommandMenu />
     <Lightbox />
 

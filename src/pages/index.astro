@@ -1,38 +1,25 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import ProjectCard from '../components/ProjectCard.astro';
-import SectionHeading from '../components/SectionHeading.astro';
 import Icon from '../components/Icon.astro';
-import { site, experience, papers, updates } from '../config';
-import { getProjects } from '../lib/projects';
+import { site } from '../config';
 import { url } from '../utils';
 
-const all = await getProjects(); // recommended order: current work first, then the strongest
-const shown = all.slice(0, 6);
 // "Right now" list beside the intro (keep it to three or four items)
 const now = [
   { when: 'Dec 2026', what: 'Submitting my paper on electric wing blowing for a Piper Archer to journals', href: '/papers/pa28-blown-wing' },
   { when: 'Aug 2026 – now', what: 'Designing spin-caster parts for the ISS Hybrid rocket team', href: '/projects/fuel-grain-spin-caster' },
   { when: 'Jan 2027', what: 'Starting hypersonics research at CHESS', href: '/resume#experience' },
 ];
-const dates = (e: (typeof experience)[number]) => (e.upcoming ? `Starting ${e.start}` : [e.start, e.end].filter(Boolean).join(' – '));
-
-const button =
-  'inline-flex h-11 items-center gap-2 rounded-md px-5 text-sm font-medium transition-colors';
 ---
 
-<BaseLayout
-  sections={[
-    { id: 'projects', label: 'Projects' },
-    { id: 'experience', label: 'Experience' },
-    { id: 'papers', label: 'Papers' },
-    { id: 'updates', label: 'Updates' },
-    { id: 'contact', label: 'Contact' },
-  ]}
->
-  <!-- Intro: a short written introduction, plus what I'm doing right now -->
-  <section class="mx-auto max-w-6xl px-4 pt-16 pb-14 sm:px-6 sm:pt-24 sm:pb-20" id="intro">
-    <div class="grid gap-12 lg:grid-cols-[minmax(0,1fr)_20rem] lg:gap-20">
+<!-- The home page is a single screen: a short introduction and what I'm doing right now.
+     Everything else lives on its own page (Projects, Resume, Papers, About, Contact). -->
+<BaseLayout hideFooter>
+  <section
+    class="mx-auto flex max-w-6xl items-center px-4 py-12 sm:px-6 sm:py-16 lg:min-h-[calc(100svh-4.5rem-1px)]"
+    id="intro"
+  >
+    <div class="grid w-full gap-12 lg:grid-cols-[minmax(0,1fr)_20rem] lg:gap-20">
       <div class="bio">
         <p class="text-sm text-faint">Aerospace Engineering &amp; Physics · University of Illinois Urbana-Champaign</p>
         <h1 class="mt-4 text-[2.75rem] leading-none font-medium tracking-tight sm:text-6xl">{site.name}</h1>
@@ -41,7 +28,7 @@ const button =
           <p>Before college, in Abu Dhabi and Dubai, I built an <a href={url('/projects/evtol-water-landing')}>eVTOL with inflatable floats</a>, worked on <a href={url('/projects/snspd-qkd')}>single-photon receiver optics</a>, and helped write the first <a href={url('/projects/xqrl')}>explainability metrics for quantum RL</a>. I also started <a href="https://erudios.vercel.app" target="_blank" rel="noopener">Erudios</a>, a free research platform for high schoolers.</p>
         </div>
         <nav class="mt-9 flex flex-wrap items-center gap-x-6 gap-y-2 text-sm font-medium" aria-label="Explore">
-          <a href="#projects" class="inline-flex items-center gap-1.5 py-1 text-fg hover:text-accent">Projects <Icon name="arrow" size={14} /></a>
+          <a href={url('/projects')} class="inline-flex items-center gap-1.5 py-1 text-fg hover:text-accent">Projects <Icon name="arrow" size={14} /></a>
           <a href={url('/papers')} class="inline-flex items-center gap-1.5 py-1 text-fg hover:text-accent">Papers <Icon name="arrow" size={14} /></a>
           <a href={url('/resume')} class="inline-flex items-center gap-1.5 py-1 text-fg hover:text-accent">Resume <Icon name="arrow" size={14} /></a>
           <span class="flex items-center gap-1 text-muted">
@@ -60,7 +47,7 @@ const button =
               <li class="relative">
                 <span class="absolute top-[0.45em] -left-[1.33rem] size-2 rounded-full border border-line-strong bg-surface" aria-hidden="true" />
                 <p class="text-faint">{n.when}</p>
-                {n.href ? <a href={url(n.href)} class="mt-0.5 block py-0.5 text-fg hover:text-accent">{n.what}</a> : <p class="mt-0.5 text-fg">{n.what}</p>}
+                <a href={url(n.href)} class="mt-0.5 block py-0.5 text-fg hover:text-accent">{n.what}</a>
               </li>
             ))
           }
@@ -71,113 +58,19 @@ const button =
       </aside>
     </div>
   </section>
-
-  <!-- Projects -->
-  <section class="mx-auto max-w-6xl px-4 py-12 sm:px-6" id="projects">
-    <SectionHeading title="Projects">
-      <a href={url('/projects')} class="inline-flex items-center gap-1.5 py-2 text-sm font-medium text-muted transition-colors hover:text-fg">
-        All {all.length} projects <Icon name="arrow" size={14} />
-      </a>
-    </SectionHeading>
-    <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-      {shown.map((p, i) => <ProjectCard project={p} index={i} />)}
-    </div>
-  </section>
-
-  <!-- Experience -->
-  <section class="mx-auto max-w-6xl px-4 py-12 sm:px-6" id="experience">
-    <SectionHeading title="Experience">
-      <a href={url('/resume')} class="inline-flex items-center gap-1.5 py-2 text-sm font-medium text-muted transition-colors hover:text-fg">
-        Full resume <Icon name="arrow" size={14} />
-      </a>
-    </SectionHeading>
-    <ul class="divide-y divide-line">
-      {
-        experience.map((e) => (
-          <li class="reveal grid gap-1 py-5 sm:grid-cols-[12rem_1fr] sm:gap-8">
-            <p class="text-sm text-faint">
-              {dates(e)}
-              {e.upcoming && <span class="ml-2 text-accent">Incoming</span>}
-            </p>
-            <div>
-              <p class="font-medium text-fg">
-                {e.role}, <span class="font-normal text-muted">{e.org}</span>
-              </p>
-              <p class="mt-1 text-sm leading-relaxed text-muted">{e.bullets[0]}</p>
-            </div>
-          </li>
-        ))
-      }
-    </ul>
-  </section>
-
-  <!-- Papers -->
-  <section class="mx-auto max-w-6xl px-4 py-12 sm:px-6" id="papers">
-    <SectionHeading title="Papers">
-      <a href={url('/papers')} class="inline-flex items-center gap-1.5 py-2 text-sm font-medium text-muted transition-colors hover:text-fg">
-        All papers <Icon name="arrow" size={14} />
-      </a>
-    </SectionHeading>
-    <ul class="divide-y divide-line">
-      {
-        papers.map((p) => (
-          <li class="reveal">
-            <a href={url(`/papers/${p.slug}`)} class="group grid gap-1 py-4 sm:grid-cols-[12rem_1fr] sm:gap-8">
-              <span class="text-sm text-faint">
-                {p.subject.split(' · ')[0]} · {p.year}
-                {p.status && <span class="ml-2 text-[var(--ok)]">{p.status}</span>}
-              </span>
-              <span class="leading-snug text-fg group-hover:text-accent">{p.title}</span>
-            </a>
-          </li>
-        ))
-      }
-    </ul>
-  </section>
-
-  <!-- Updates (edit `updates` in config.ts) -->
-  <section class="mx-auto max-w-6xl px-4 py-12 sm:px-6" id="updates">
-    <SectionHeading title="Updates" />
-    <ul class="divide-y divide-line">
-      {
-        updates.slice(0, 5).map((u) => (
-          <li class="reveal grid gap-1 py-4 sm:grid-cols-[12rem_1fr] sm:gap-8">
-            <span class="text-sm text-faint">
-              {u.date}
-              {u.upcoming && <span class="ml-2 text-accent">Upcoming</span>}
-            </span>
-            {u.href ? (
-              <a href={url(u.href)} class="block py-0.5 text-fg hover:text-accent">{u.text}</a>
-            ) : (
-              <span class="text-fg">{u.text}</span>
-            )}
-          </li>
-        ))
-      }
-    </ul>
-  </section>
-
-  <!-- Contact -->
-  <section class="mx-auto max-w-6xl px-4 py-12 sm:px-6" id="contact">
-    <SectionHeading title="Contact" />
-    <p class="max-w-2xl leading-relaxed text-muted">
-      I'm looking for a Summer 2027 internship in aerospace, propulsion, or research. The best way to reach me is email.
-    </p>
-    <div class="mt-6 flex flex-wrap gap-3">
-      <a href={`mailto:${site.email}`} class:list={[button, 'bg-fg text-bg hover:bg-accent hover:text-on-accent']}>
-        <Icon name="mail" size={16} />{site.email}
-      </a>
-      <button type="button" data-copy={site.email} class:list={[button, 'border border-line-strong hover:border-fg']}>
-        <Icon name="copy" size={15} /><span data-copy-label>Copy email</span>
-      </button>
-      <a href={url('/contact')} class:list={[button, 'border border-line-strong hover:border-fg']}>All contact details</a>
-    </div>
-  </section>
 </BaseLayout>
 
 <script>
-  // Old links like /#awards or /#skills now live on the Resume and About pages
-  const moved: Record<string, string> = { '#awards': 'resume#awards', '#skills': 'resume#skills', '#about-me': 'about' };
+  // Old links like /#awards or /#projects now live on their own pages
+  const moved: Record<string, string> = {
+    '#awards': 'resume#awards',
+    '#skills': 'resume#skills',
+    '#experience': 'resume#experience',
+    '#projects': 'projects',
+    '#papers': 'papers',
+    '#contact': 'contact',
+    '#about-me': 'about',
+  };
   const to = moved[location.hash];
   if (to) location.replace(new URL(to, document.baseURI).href);
 </script>
