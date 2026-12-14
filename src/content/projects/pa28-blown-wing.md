@@ -1,7 +1,7 @@
 ---
 title: PA-28 Blown-Wing Aerodynamic Model
 short: "Blown-wing mission model"
-summary: "Mission-coupled model of electric wing blowing on a Piper Archer: actuator-disk slipstreams drive a spanwise lifting line inside a time-marching mission simulation, compared against an equal-thrust control."
+summary: "Mission-coupled model of electric wing blowing on a Piper Archer: actuator-disk slipstreams drive a spanwise lifting line inside a time-marching mission simulation, compared against a thrust-only control."
 result: Takeoff distance to 50 ft cut from 373 m to 204 m (80 kW, 50% coverage)
 year: 2026
 category: Aerodynamics
@@ -19,12 +19,12 @@ links:
   paper: /files/Agarwal_Wroblewski_Blown_Wing_Paper.pdf
 metrics:
   - { value: "373 → 204 m", label: "Takeoff distance to 50 ft" }
-  - { value: "14%", label: "Shorter than the equal-thrust control" }
+  - { value: "14%", label: "Shorter than the thrust-only control" }
   - { value: "86 kg", label: "Added system mass" }
   - { value: "~40 kW", label: "Onset of diminishing returns" }
 ---
 
-**[Read the paper (PDF, 19 pages)](/files/Agarwal_Wroblewski_Blown_Wing_Paper.pdf)**: *Mission-Coupled Assessment of Electric Wing Blowing Versus Equivalent Thrust for a Piper Archer-Class Aircraft*, with Dr. Elle Wroblewski. The paper is written and being submitted to journals.
+**[Read the paper (PDF, 8 pages)](/files/Agarwal_Wroblewski_Blown_Wing_Paper.pdf)**: *Mission-Coupled Analysis of Electrically Blown-Wing Propulsion for a Piper Archer-Class Aircraft*, my AE 298 research paper with Dr. Elle Wroblewski. The paper is written and being submitted to journals.
 
 ## The goal
 
@@ -35,7 +35,7 @@ On a blown wing, electric propellers sit ahead of the wing and push faster air o
 - An **actuator-disk (momentum-theory) slipstream model** with a finite-jet-height correction sets the velocity behind each of eight high-lift propellers
 - A **spanwise-nonuniform lifting line** (50 panels per semispan) turns those slipstreams into lift, with a critical-section stall model
 - A **time-marching mission simulation** (fourth-order Runge–Kutta) flies takeoff, climb, cruise, and landing, and **resizes the propeller battery** for every design until it converges
-- Every blown design is compared with an **equal-thrust, equal-mass control** that isolates the value of blowing itself
+- Every blown design is compared with a **thrust-only control** (identical propellers, mass, drag, and thrust) that isolates the value of blowing itself
 - Slipstream parameters were checked against **X-57 propeller data** and a **CFD-derived surrogate**, and the unblown aircraft was calibrated against published PA-28-181 performance
 
 ## What we found
