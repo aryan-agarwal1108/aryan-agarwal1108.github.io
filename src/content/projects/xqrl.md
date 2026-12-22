@@ -6,6 +6,10 @@ result: First metrics for explaining quantum RL policies, written up as ClearQRL
 year: 2025
 category: Quantum
 tags: [Python, PennyLane, Qiskit, TensorFlow, Explainable AI]
+cover: /images/xqrl-paper-top.png
+coverPosition: "center top"
+gallery:
+  - { src: /images/xqrl-paper-page1.png, alt: "First page of the ClearQRL paper by Nouhaila Innan and Aryan Agarwal", caption: "First page of the ClearQRL paper: the abstract and the start of the methodology, including the angle encoding and the four-qubit circuit." }
 featured: true
 order: 4
 started: '2025-08'
@@ -20,10 +24,6 @@ metrics:
   - { value: "QII", label: "Quantum Interpretability Index" }
   - { value: "2", label: "Benchmarks: CartPole & MNIST" }
 ---
-
-<!--
-  TODO (Aryan): a figure comparing explanations would make a good `gallery:` item.
--->
 
 ## The goal
 
