@@ -520,10 +520,10 @@ export const papers: Paper[] = [
 export const filterSkills: { key: string; label: string; tags: string[] }[] = [
   { key: 'cad', label: 'CAD', tags: ['SolidWorks', 'Siemens NX'] },
   { key: 'cfd-fea', label: 'CFD & FEA', tags: ['ANSYS Fluent', 'CFD', 'FEA', 'Heat Transfer Analysis'] },
-  { key: 'modeling', label: 'Simulation & Modeling', tags: ['BEMT', 'Aerodynamic Modeling', 'Aircraft Performance Analysis', 'Numerical Methods', 'OpenRocket', 'Flight Simulation', 'Weight & Balance Analysis'] },
+  { key: 'modeling', label: 'Simulation & Modeling', tags: ['BEMT', 'Aerodynamic Modeling', 'Aircraft Performance Analysis', 'Numerical Methods', 'OpenRocket', 'Flight Simulation', 'Stability Analysis', 'Weight & Balance Analysis'] },
   { key: 'programming', label: 'Programming', tags: ['Python', 'NumPy', 'Matplotlib', 'Raspberry Pi'] },
   { key: 'data', label: 'Data Analysis', tags: ['Data Analysis', 'Uncertainty Analysis'] },
-  { key: 'design', label: 'Design & Fabrication', tags: ['Mechanical Design', 'Pneumatic System Design', 'Aircraft Design', '3D Printing', 'Balsa & Foam Fabrication', 'Epoxy Bonding', 'Prototyping'] },
+  { key: 'design', label: 'Design & Fabrication', tags: ['Mechanical Design', 'Pneumatic System Design', 'Aircraft Design', 'Flight Testing', '3D Printing', 'Balsa & Foam Fabrication', 'Epoxy Bonding', 'Prototyping'] },
   { key: 'lab', label: 'Experimental Physics', tags: ['Experimental Design', 'Polarimetry', 'Polarization Optics', 'Quantum Optics', 'Optical Alignment'] },
   { key: 'quantum-ml', label: 'Quantum Computing & ML', tags: ['Qiskit', 'PennyLane', 'TensorFlow', 'Explainable AI', 'Reinforcement Learning'] },
 ];
