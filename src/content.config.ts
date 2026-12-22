@@ -16,7 +16,10 @@ const projects = defineCollection({
     // Drawings exist for: Aerodynamics, Propulsion, Mechanical Design, Quantum, Optics
     category: z.string(),
     tags: z.array(z.string()),
+    // A real image from the project, used as the card thumbnail and page header image
     cover: z.string().optional(),
+    coverFit: z.enum(['cover', 'contain']).optional(), // 'contain' for plots/figures
+    coverPosition: z.string().optional(), // CSS object-position for cropped photos
     // Optional: pick a different placeholder drawing than the category's (e.g. "Detector")
     art: z.string().optional(),
     // Captioned figures shown on the project page (click to enlarge).

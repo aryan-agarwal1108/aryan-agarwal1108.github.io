@@ -15,8 +15,14 @@ org: Midwest Nice Aerospace Group
 timeline: Aug 2026 – Present
 status: In progress
 supervisor: Dr. Elle Wroblewski
+cover: /images/pa28-symposium.jpg
+coverPosition: "center 52%"
 links:
   paper: /files/Agarwal_Wroblewski_Blown_Wing_Paper.pdf
+gallery:
+  - { src: /images/pa28-symposium.jpg, alt: "Aryan Agarwal standing next to his research poster, Does Wing Blowing Beat Added Thrust?", caption: "Presenting the poster at the AE 298 Research Symposium at UIUC." }
+  - { src: /images/pa28-takeoff-distance.png, alt: "Takeoff distance to 50 ft against high-lift-propeller power for 20 to 80 percent blown span", caption: "Takeoff distance to clear 50 ft against high-lift-propeller power for each blown-span coverage. Most of the gain comes by about 40 kW." }
+  - { src: /images/pa28-blowing-advantage.png, alt: "Distance saved by blowing the wing relative to the thrust-only control", caption: "Distance saved by blowing the wing compared with the thrust-only control, which has the same propellers, mass, drag, and thrust." }
 metrics:
   - { value: "373 → 204 m", label: "Takeoff distance to 50 ft" }
   - { value: "14%", label: "Shorter than the thrust-only control" }
@@ -24,7 +30,7 @@ metrics:
   - { value: "~40 kW", label: "Onset of diminishing returns" }
 ---
 
-**[Read the paper (PDF, 8 pages)](/files/Agarwal_Wroblewski_Blown_Wing_Paper.pdf)**: *Mission-Coupled Analysis of Electrically Blown-Wing Propulsion for a Piper Archer-Class Aircraft*, my AE 298 research paper with Dr. Elle Wroblewski. The paper is written and being submitted to journals.
+**[Read the paper (PDF, 8 pages)](/files/Agarwal_Wroblewski_Blown_Wing_Paper.pdf)**: *Mission-Coupled Analysis of Electrically Blown-Wing Propulsion for a Piper Archer-Class Aircraft*, my AE 298 research paper with Dr. Elle Wroblewski. I presented the work at the **AE 298 Research Symposium**, and the paper is written and being submitted to journals.
 
 ## The goal
 

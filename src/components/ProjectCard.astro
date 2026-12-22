@@ -29,7 +29,7 @@ const live = /progress|present/i.test(`${p.status ?? ''} ${p.timeline}`);
   data-recent={recent}
 >
   <div class="overflow-hidden border-b border-line">
-    <ProjectCover title={p.title} category={p.category} art={p.art} cover={p.cover} fig={pad(index + 1)} />
+    <ProjectCover title={p.title} category={p.category} cover={p.cover} coverFit={p.coverFit} coverPosition={p.coverPosition} stat={p.metrics[0]} short={p.short} />
   </div>
   <div class="flex flex-1 flex-col gap-3 p-5">
     <p class="flex flex-wrap items-center gap-x-2 text-xs text-faint">

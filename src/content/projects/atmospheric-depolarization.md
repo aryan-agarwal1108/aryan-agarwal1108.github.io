@@ -6,6 +6,8 @@ result: Degree of polarization fell from 0.984 to 0.861 between 25 °C and 65 °
 year: 2026
 category: Optics
 tags: [Experimental Design, Polarimetry, Data Analysis, Uncertainty Analysis, Vernier LabQuest]
+cover: /images/ee-setup-bench.jpg
+coverPosition: "center 62%"
 featured: false
 order: 6
 started: '2025-09'

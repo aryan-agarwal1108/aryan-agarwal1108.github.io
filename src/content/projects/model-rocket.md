@@ -6,6 +6,8 @@ result: Simulated in OpenRocket, analyzed in Python
 year: 2026
 category: Rocketry
 tags: [OpenRocket, Flight Simulation, Python, NumPy, Data Analysis]
+cover: /images/rocket-openrocket-sim.png
+coverFit: contain
 featured: false
 order: 7
 started: '2026-08'

@@ -63,9 +63,13 @@ const links = [
       <p class="mt-5 text-lg leading-relaxed text-pretty text-muted sm:text-xl">{p.summary}</p>
     </header>
 
-    <div class="reveal mt-10 overflow-hidden rounded-xl border border-line">
-      <ProjectCover title={p.title} category={p.category} art={p.art} cover={p.cover} fig={pad(index + 1)} eager />
-    </div>
+    {
+      p.cover && (
+        <div class="reveal mt-10 overflow-hidden rounded-xl border border-line">
+          <ProjectCover title={p.title} category={p.category} cover={p.cover} coverFit={p.coverFit} coverPosition={p.coverPosition} eager />
+        </div>
+      )
+    }
 
     {
       p.metrics.length > 0 && (
