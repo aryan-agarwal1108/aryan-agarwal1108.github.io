@@ -559,6 +559,7 @@ export const now: string[] = [
 // "Latest updates" log on the home page, newest first. Add a line whenever something happens.
 // `upcoming: true` marks something that hasn't happened yet.
 export const updates: { date: string; text: string; href?: string; upcoming?: boolean }[] = [
+  { date: 'Summer 2027', text: "Interning at TII's Propulsion and Space Research Center (PSRC) in Abu Dhabi.", href: 'https://www.tii.ae/research-centres/propulsion-and-space-research-center', upcoming: true },
   { date: 'Jan 2027', text: 'Starting undergraduate research at CHESS, UIUC’s hypersonics and entry systems center.', href: '/resume#experience', upcoming: true },
   { date: 'Dec 2026', text: 'Finished my blown-wing paper with Dr. Elle Wroblewski (electric wing blowing versus equivalent thrust on a Piper Archer) and started submitting it to journals.', href: '/papers/pa28-blown-wing' },
   { date: 'Oct 2026', text: "Completed GE Aerospace's Explore Engineering program, a virtual job simulation on next-generation propulsion trade-offs.", href: '/resume#experience' },
