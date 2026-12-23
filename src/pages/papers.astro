@@ -18,7 +18,13 @@ import { url, pad } from '../utils';
       {
         papers.map((p, i) => (
           <li class="reveal" id={p.slug}>
-            <a href={url(`/papers/${p.slug}`)} class="card group flex h-full flex-col p-6 sm:p-7">
+            <a href={url(`/papers/${p.slug}`)} class="card group flex h-full flex-col">
+              {p.preview && (
+                <div class="aspect-[16/10] overflow-hidden rounded-t-[inherit] border-b border-line bg-white">
+                  <img src={url(p.preview)} alt={`First page of "${p.title}"`} width="1200" height="750" loading={i < 2 ? 'eager' : 'lazy'} decoding="async" class="size-full object-cover object-top" />
+                </div>
+              )}
+              <div class="flex flex-1 flex-col p-6 sm:p-7">
               <div class="flex flex-wrap items-center gap-x-3 gap-y-2 text-xs text-faint">
                                 <span class="text-fg">{p.subject}</span>
                 <span>{p.year}</span>
@@ -34,6 +40,7 @@ import { url, pad } from '../utils';
               <span class="mt-auto flex items-center gap-2 pt-6 text-xs font-semibold">
                 Read more <Icon name="arrow" size={14} class="text-accent transition-transform group-hover:translate-x-1" />
               </span>
+              </div>
             </a>
           </li>
         ))

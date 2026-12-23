@@ -375,12 +375,14 @@ export type Paper = {
   status?: string; // e.g. "In progress"; shown as a badge
   pdfLabel?: string; // defaults to "Read the paper (PDF)"
   project?: string; // related project page
-  figure?: string; // optional preview image
+  figure?: string; // optional figure shown on the paper's page
+  preview?: string; // 16:10 crop of the paper's first page, for cards
 };
 
 export const papers: Paper[] = [
   {
     slug: 'pa28-blown-wing',
+    preview: '/images/papers/pa28-blown-wing.webp',
     short: 'Blown-wing mission analysis',
     title: 'Mission-Coupled Analysis of Electrically Blown-Wing Propulsion for a Piper Archer-Class Aircraft',
     subject: 'Aerodynamics · Aircraft Performance',
@@ -403,6 +405,7 @@ export const papers: Paper[] = [
   },
   {
     slug: 'clearqrl',
+    preview: '/images/papers/clearqrl.webp',
     short: "Quantum RL interpretability",
     title: 'ClearQRL: A Unified Interpretability and Explainability Framework for Quantum RL',
     subject: 'Quantum Computing · Machine Learning',
@@ -423,6 +426,7 @@ export const papers: Paper[] = [
   },
   {
     slug: 'cern-bl4s-cp-violation',
+    preview: '/images/papers/cern-bl4s-cp-violation.webp',
     short: "Neutral-kaon CP violation",
     title: 'Investigating CP Violation in Neutral Kaon Decays as a Source of Matter-Antimatter Asymmetry',
     subject: 'Particle Physics · Proposal',
@@ -443,6 +447,7 @@ export const papers: Paper[] = [
   },
   {
     slug: 'atmospheric-depolarization',
+    preview: '/images/papers/atmospheric-depolarization.webp',
     short: "Thermal Mie depolarization",
     title: 'Investigating the Effect of Atmospheric Temperature on Depolarization of Light due to Atmospheric Scattering',
     subject: 'Physics · Optics',
@@ -463,6 +468,7 @@ export const papers: Paper[] = [
   },
   {
     slug: 'mhd-thruster',
+    preview: '/images/papers/mhd-thruster.webp',
     short: "MHD Lorentz-force propulsion",
     title: 'The Relationship Between Current Supplied to a Magnetohydrodynamic Thruster and Maximum Velocity of Saltwater Displaced',
     subject: 'Physics · Electromagnetism',
@@ -481,6 +487,7 @@ export const papers: Paper[] = [
   },
   {
     slug: 'apple-share-price-model',
+    preview: '/images/papers/apple-share-price-model.webp',
     short: "Multivariable share-price model",
     title: 'Developing a Mathematical Model to Predict the Optimal Share Price of Apple Stock Using Multivariable Statistics and Calculus',
     subject: 'Mathematics · Modeling',
@@ -498,6 +505,7 @@ export const papers: Paper[] = [
   },
   {
     slug: 'calcium-in-heated-milk',
+    preview: '/images/papers/calcium-in-heated-milk.webp',
     short: "Thermal Ca²⁺ release in milk",
     title: 'The Effect of Heating Temperature on Free Calcium Ion Concentration in Milk',
     subject: 'Chemistry · Analytical',
