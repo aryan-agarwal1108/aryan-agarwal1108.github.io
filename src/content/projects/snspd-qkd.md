@@ -17,11 +17,6 @@ metrics:
   - { value: "Youngest", label: "Quantum researcher at TII" }
 ---
 
-<!--
-  TODO (Aryan): add a CAD render of the opto-mechanical mounts under `gallery:`,
-  and any detail you're allowed to share about the photon-absorption mechanism.
--->
-
 ## The goal
 
 Single-photon receivers built around superconducting nanowire single-photon detectors (SNSPDs) are used in free-space quantum optics, where information is often carried in the polarization of individual photons. As light propagates through the atmosphere, scattering partly depolarizes it, and those depolarized photons show up as errors at the receiver.
