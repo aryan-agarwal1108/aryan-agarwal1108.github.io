@@ -74,7 +74,7 @@ import { url } from '../utils';
   </section>
 
   <section class="mx-auto max-w-6xl px-4 py-16 sm:px-6" id="recognition">
-    <SectionHeading index="05" label="Recognition" title="Other recognition" />
+    <SectionHeading index="05" label="Recognition" title="Recognition & certifications" />
     <ul class="divide-y divide-line overflow-hidden rounded-xl border border-line bg-surface">
       {
         recognition.map((r) => {
@@ -83,6 +83,7 @@ import { url } from '../utils';
             <li class="reveal">
               <Tag
                 href={r.href ? url(r.href) : undefined}
+                {...(r.href?.startsWith('http') ? { target: '_blank', rel: 'noopener' } : {})}
                 class="group grid gap-1 px-5 py-4 transition-colors hover:bg-surface-2 sm:grid-cols-[1fr_auto] sm:items-center sm:gap-6 sm:px-6"
               >
                 <div>
@@ -91,7 +92,7 @@ import { url } from '../utils';
                 </div>
                 <div class="flex items-center gap-3 text-xs text-faint">
                   {r.year}
-                  {r.href && <Icon name="arrow" size={14} class="text-faint transition-all group-hover:translate-x-0.5 group-hover:text-accent" />}
+                  {r.href && <Icon name={r.href.startsWith('http') ? 'external' : 'arrow'} size={14} class="text-faint transition-all group-hover:translate-x-0.5 group-hover:text-accent" />}
                 </div>
               </Tag>
             </li>

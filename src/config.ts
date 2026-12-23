@@ -354,6 +354,7 @@ export const recognition: { what: string; detail: string; year: string; href?: s
   { what: 'Presented to the UAE government', detail: 'eVTOL drone with emergency water-landing floats (NYU Abu Dhabi), slated for TECHSPO Dubai 2026', year: '2025', href: '/projects/evtol-water-landing' },
   { what: 'Co-authored a quantum ML paper', detail: 'ClearQRL: an explainability framework for quantum reinforcement learning (NYU Abu Dhabi)', year: '2025–26', href: '/papers/clearqrl' },
   { what: 'IB Diploma: 40/45', detail: 'Dubai International Academy Emirates Hills', year: '2026', href: '/about' },
+  { what: 'MATLAB Onramp certificate', detail: 'MathWorks Training Services, self-paced course', year: 'Dec 2026', href: 'https://matlabacademy.mathworks.com/progress/share/certificate.html?id=81714c56-dfcf-4721-b9af-4a30c325a6a7' },
 ];
 
 // ── Papers ───────────────────────────────────────────────────
@@ -541,7 +542,7 @@ export const skills: { group: string; items: string[] }[] = [
   { group: 'CAD & Engineering Software', items: ['SolidWorks', 'Siemens NX', 'ANSYS Fluent', 'OpenRocket'] },
   { group: 'Design & Manufacturing', items: ['Engineering Drawings', '3D Printing', 'Assembly', 'GD&T', 'Balsa & Foam Fabrication'] },
   { group: 'Simulation & Analysis', items: ['FEA', 'CFD', 'Heat Transfer Analysis', 'Aerodynamic Modeling', 'BEMT', 'Flight Simulation'] },
-  { group: 'Programming & Tools', items: ['Python', 'NumPy', 'Matplotlib', 'C++', 'Java', 'PennyLane', 'TensorFlow', 'Qiskit', 'Arduino', 'Machine Learning'] },
+  { group: 'Programming & Tools', items: ['Python', 'MATLAB', 'NumPy', 'Matplotlib', 'C++', 'Java', 'PennyLane', 'TensorFlow', 'Qiskit', 'Arduino', 'Machine Learning'] },
   { group: 'Physics & Lab', items: ['Experimental Physics', 'Polarimetry', 'Mie Scattering', 'Quantum Optics', 'Photonics', 'Vernier LabQuest', 'Uncertainty Analysis'] },
   { group: 'Aerospace', items: ['Aircraft Design', 'Weight & Balance Analysis', 'Hybrid Propulsion', 'Model Rocketry', 'Propeller Slipstream Analysis', 'Aircraft Performance Analysis', 'Aircraft Propulsion'] },
   { group: 'Languages', items: ['English (Native)', 'Hindi (Native)', 'Spanish (B1)', 'German (A2)', 'French (A2)', 'Arabic (A2)'] },
