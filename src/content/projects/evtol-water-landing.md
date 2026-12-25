@@ -21,7 +21,7 @@ metrics:
 
 ## The goal
 
-Small eVTOL drones fly over water more and more, and if one has to land there you usually lose the aircraft and whatever it's carrying. At NYU Abu Dhabi's CAIR Lab, I designed a multicopter eVTOL with an emergency flotation system built into the airframe.
+Small eVTOL drones fly over water more and more, and if one has to land there you usually lose the aircraft and whatever it's carrying. At NYU Abu Dhabi's CAIR Lab, I designed a multicopter eVTOL with an emergency flotation system built into the airframe. The drone was built and tested.
 
 ## My part
 
@@ -35,9 +35,9 @@ Small eVTOL drones fly over water more and more, and if one has to land there yo
 
 The system doesn't carry a gas cartridge. It draws in ambient air to fill the folded floats. Solenoid-controlled regulators with burst diaphragms (thin membranes that rupture at a set pressure) control when and how fast air reaches each float. The CFD showed how pressure builds during those few seconds, which decides how quickly and evenly the floats fill.
 
-## New concept: reusable floats
+## Updated CAD model (2026)
 
-This is a separate design concept from December 2026, not part of the NYU Abu Dhabi work above. It exists only as a CAD model so far, and I'm still refining it. Nothing has been built or tested, and the results above don't apply to it.
+In December 2026 I went back to the NYU Abu Dhabi drone with an updated CAD model based on it. The original drone was built and tested. This updated version, including the valve parts and numbers below, is a design on the computer so far, so its results are calculations rather than measurements from the real drone.
 
 The model is a quadrotor designed to land and take off on water. It measures **700 mm motor to motor**, **400 mm tall** with the floats flat, and about **4 kg** in CAD. An elliptical fabric float, 240 mm across when full, sits under each rotor. The main idea is that one blower does both jobs: it fills the floats before a water landing, then sucks them flat again after takeoff, once the drone is clear of the water.
 
@@ -83,6 +83,6 @@ These are estimated passes, not proof. The loads are assumed and steady, the sup
 - **It needs all four floats.** By calculation, the drone tips over if one float goes flat.
 - **The battery bay isn't sealed**, so water could get in.
 
-Both would need fixing before a prototype goes near water.
+These apply to this updated model, and both would need fixing before it’s built.
 
 <a href="/files/eVTOL_Reusable_Float_Concept.step" download>Download the CAD model (STEP, 4.6 MB)</a>
