@@ -2,7 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Icon from '../components/Icon.astro';
 import { existsSync } from 'node:fs';
-import { site, papers } from '../config';
+import { site, papers, experience } from '../config';
 import { url } from '../utils';
 import { getProjects } from '../lib/projects';
 
@@ -13,6 +13,9 @@ const now = [
   { when: 'Jan 2027', what: 'Starting hypersonics research at CHESS', href: '/resume#experience' },
   { when: 'Summer 2027', what: "Interning at TII's Propulsion and Space Research Center", href: 'https://www.tii.ae/research-centres/propulsion-and-space-research-center' },
 ];
+
+// Places I've already worked, from `experience` in src/config.ts (roles that haven't started are in "Right now")
+const worked = experience.filter((e) => !e.upcoming);
 
 // Gallery: every project, then the papers that don't already have a project page.
 // Tiles use a small copy in /images/thumbs/<slug>.webp when there is one, else the full image.
@@ -37,8 +40,8 @@ const tiles = [
 ];
 ---
 
-<!-- The home page: a short introduction that fills the first screen, then a small gallery of everything
-     I've made. The details live on their own pages (Projects, Resume, Papers, About, Contact). -->
+<!-- The home page: a short introduction that fills the first screen, then a short list of
+     where I've worked and a small gallery of everything I've made. The details live on their own pages (Projects, Resume, Papers, About, Contact). -->
 <BaseLayout hideFooter>
   <section
     class="mx-auto flex max-w-6xl items-center px-4 py-12 sm:px-6 sm:py-16 lg:min-h-[calc(100svh-9.5rem)]"
@@ -82,6 +85,26 @@ const tiles = [
         </p>
       </aside>
     </div>
+  </section>
+
+  <section class="mx-auto max-w-6xl px-4 pb-12 sm:px-6 sm:pb-14" id="work" aria-labelledby="work-h">
+    <div class="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 border-t border-line pt-6">
+      <h2 id="work-h" class="text-2xl">Where I've worked</h2>
+      <p class="text-sm text-muted"><a href={url('/resume#experience')} class="inline-block py-1 hover:text-accent">Full experience</a></p>
+    </div>
+    <ul class="mt-4 grid gap-x-8 sm:grid-cols-2 lg:grid-cols-3">
+      {
+        worked.map((e) => (
+          <li class="border-b border-line">
+            <a href={url(e.projects?.[0] ? `/projects/${e.projects[0]}` : '/resume#experience')} class="group block py-3">
+              <p class="text-sm font-medium text-fg group-hover:text-accent">{e.org}</p>
+              <p class="mt-0.5 text-sm text-muted">{e.role}</p>
+              <p class="mt-0.5 text-xs text-faint">{e.start} – {e.end}</p>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
   </section>
 
   <section class="mx-auto max-w-6xl px-4 pb-16 sm:px-6 sm:pb-20" id="gallery" aria-labelledby="gallery-h">
