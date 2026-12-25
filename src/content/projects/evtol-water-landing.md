@@ -10,6 +10,7 @@ featured: true
 order: 3
 started: '2025-01'
 ended: '2025-11'
+cover: /images/evtol/cover.webp
 role: Visiting Researcher
 org: NYU Abu Dhabi, CAIR Lab
 timeline: Jan 2025 – Nov 2025
