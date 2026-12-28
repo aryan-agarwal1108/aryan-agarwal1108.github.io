@@ -1,0 +1,19 @@
+[universe]
+min_price = 0.50            # unadjusted close
+max_price = 10.0            # unadjusted close
+min_dollar_volume = 500000  # median over dv_window
+dv_window = 20
+min_history = 126
+
+[label]
+horizon = 21                # trading days, counting the entry day as day 1
+target = 2.0
+stop = 0.5
+# Shumway & Warther (1999) correction for missing performance-related delisting
+# returns on Nasdaq. Mergers must be passed as 0.0, not this value.
+delist_return = -0.55
+bad_tick_ratio = 3.0
+
+[pilot]
+start = "2010-01-01"
+workers = 4
